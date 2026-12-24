@@ -1,10 +1,11 @@
 import type { TalizenFuncContext } from "talizen/func-runtime";
 import anime from "../app/anime.json" with { type: "json" };
+import { annualTop } from "../app/api/vote/top20.ts";
 
 const titleCount = anime.length;
 type Board = Record<string, number>;
 type Ballot = { voter: string; ratings: string; id: string };
-type Vote = { voter: string; ratings: Board };
+type Vote = { voter: string; ratings: Board; action?: string };
 
 function valid(input: Vote) {
   if (!input || typeof input.voter !== "string" ||
@@ -55,7 +56,7 @@ function stats(ctx: TalizenFuncContext) {
       if (n) rows.push({ id, tier, n });
     }
   }
-  return json(rows);
+  return rows;
 }
 
 export async function main(input: Vote, ctx: TalizenFuncContext) {
@@ -63,8 +64,9 @@ export async function main(input: Vote, ctx: TalizenFuncContext) {
   const auth = ctx.request.headers.get("Authorization");
   if (auth !== null && auth !== undefined && auth !== "") {
     if (!process.env.ADMIN_KEY || auth !== "Bearer " + process.env.ADMIN_KEY) return json(null, 403);
-    return stats(ctx);
+    return json(stats(ctx));
   }
+  if (input?.action === "top20") return json(annualTop(titleCount, stats(ctx)));
   if (!valid(input)) return json(null, 400);
   const bytes = new Uint8Array(input.voter.split("").map(c => c.charCodeAt(0)));
   const digest = await crypto.subtle.digest("SHA-256", bytes);

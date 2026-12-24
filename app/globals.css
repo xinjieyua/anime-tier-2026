@@ -87,12 +87,20 @@ header b {
   border-left: 1px solid #ccc;
   padding-left: 16px;
 }
-.share {
+.board-link {
   margin-left: auto;
-  border: 1.5px solid;
-  border-radius: 30px;
-  padding: 9px 17px;
+  background: #ffda53;
+  border: 1.5px solid #22232b;
+}
+header .share,
+.board-link {
+  white-space: nowrap;
+  padding: 9px 16px;
   font-size: 14px;
+  border-radius: 30px;
+}
+.share {
+  border: 1.5px solid;
 }
 main {
   padding: 32px 0 165px;
@@ -579,6 +587,143 @@ h2 {
 }
 .poster-wait { padding-block: 55px; }
 .poster-wait progress { accent-color: #ff5839; }
+.leaderboard {
+  max-width: 920px;
+  padding-bottom: 95px;
+}
+.leaderboard .hero {
+  margin-bottom: 30px;
+}
+.leaderboard h1 {
+  font-size: clamp(36px, 5vw, 58px);
+}
+.leaderboard h1 span {
+  font-size: .86em;
+  letter-spacing: -.04em;
+}
+.cup {
+  width: 28%;
+  max-height: 148px;
+}
+.ranking-head,
+.standings li {
+  display: flex;
+  align-items: center;
+}
+.ranking-head {
+  justify-content: space-between;
+  margin: 21px 0 10px;
+}
+.ranking-head h3 {
+  margin: 0;
+}
+.ranking-head small {
+  margin-left: 5px;
+  color: #6c6967;
+}
+.ranking-head button {
+  font-size: 13px;
+  min-height: 36px;
+  color: #625e5d;
+}
+.standings,
+.empty-chart,
+.loading-chart {
+  background: #fffefb;
+  border: 1px solid #dfdcd3;
+  border-radius: 18px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.standings li {
+  padding: 14px 30px 14px 22px;
+  gap: 20px;
+}
+.standings li + li {
+  border-top: 1px solid #ece9e1;
+}
+.standings li:first-child {
+  background: #fff6da;
+}
+.position {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #747175;
+  font: italic 800 20px system-ui, sans-serif;
+  letter-spacing: -1px;
+}
+.standings li:nth-child(-n+3) .position {
+  border: 2px solid;
+  box-shadow: 0 2px #22232b;
+  border-radius: 50%;
+  color: #22232b;
+  background: #ffda53;
+}
+.standings li:nth-child(2) .position { background: #dce4ed; }
+.standings li:nth-child(3) .position { background: #ffb985; }
+.standings .cover {
+  width: 70px;
+  flex: none;
+  border-radius: 8px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.rank-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rank-info strong {
+  line-height: 1.4;
+  font-size: 18px;
+}
+.rank-info small {
+  display: block;
+  margin-top: 7px;
+  color: #706c67;
+}
+.votes {
+  flex: none;
+  margin-left: auto;
+  text-align: right;
+  color: #bb391e;
+}
+.votes strong {
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.votes span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ranking-note {
+  margin-top: 16px;
+  font-size: 13px;
+  text-align: center;
+}
+.empty-chart,
+.loading-chart {
+  text-align: center;
+  padding: 44px 20px;
+}
+.empty-chart h2 {
+  margin: 12px 0 0;
+  font-size: 21px;
+}
+.empty-chart p {
+  margin-bottom: 21px;
+  font-size: 14px;
+}
 table {
   width: 100%;
   background: white;
@@ -601,6 +746,37 @@ th {
   }
 }
 @media (max-width: 760px) {
+  .leaderboard .hero {
+    margin-bottom: 24px;
+  }
+  .leaderboard .hero p {
+    font-size: 13px;
+  }
+  .standings li {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .standings .cover {
+    width: 52px;
+  }
+  .position {
+    width: 33px;
+    height: 33px;
+    font-size: 16px;
+  }
+  .rank-info strong {
+    font-size: 15px;
+  }
+  .rank-info small {
+    font-size: 12px;
+    margin-top: 5px;
+  }
+  .votes strong {
+    font-size: 21px;
+  }
+  .votes span {
+    font-size: 12px;
+  }
   .grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 19px 11px;
@@ -675,10 +851,38 @@ th {
   }
   header > div {
     height: 59px;
+    gap: 7px;
   }
-  .share {
+  header .share,
+  .board-link {
     font-size: 13px;
-    padding: 7px 12px;
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .leaderboard h1 {
+    font-size: 9vw;
+  }
+  .leaderboard .hero p {
+    font-size: 12px;
+  }
+  .cup {
+    position: absolute;
+    width: 42%;
+    top: 20%;
+    right: 4%;
+  }
+  .ranking-head {
+    margin: 12px 0 8px;
+  }
+  .standings li {
+    gap: 10px;
+    padding: 12px 10px;
+  }
+  .empty-chart {
+    padding: 32px 20px;
+  }
+  .empty-chart h2 {
+    font-size: 18px;
   }
   .logo {
     font-size: 20px;
@@ -732,6 +936,39 @@ th {
   }
 }
 @media (max-width: 365px) {
+  header .share svg {
+    display: none;
+  }
+  header > div {
+    gap: 5px;
+  }
+  header .logo span {
+    padding: 5px;
+  }
+  header .share,
+  .board-link {
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+  header .logo {
+    gap: 4px;
+    font-size: 18px;
+  }
+  .standings li {
+    gap: 7px;
+    padding: 10px 7px;
+  }
+  .position {
+    height: 27px;
+    width: 27px;
+    font-size: 14px;
+  }
+  .standings .cover {
+    width: 43px;
+  }
+  .rank-info strong {
+    font-size: 14px;
+  }
   nav button {
     font-size: 12px;
   }

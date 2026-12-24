@@ -62,7 +62,9 @@ const board = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 0 };
 const vote = (voter, ratings) => request({ voter, ratings });
 process.env.ADMIN_KEY = randomBytes(32).toString("hex");
 const stats = () => request({}, "Bearer " + process.env.ADMIN_KEY);
+const top = () => request({ action: "top20" });
 assert.deepEqual(await stats(), []);
+assert.deepEqual(await top(), []);
 await request({}, "Bearer bad", "POST", 403);
 await request({}, null, "GET", 405);
 for (const ratings of [{}, [], { 1: -1 }, { [anime.length + 1]: 0 }, { 1: "2" }, { "01": 2 }]) {
@@ -71,14 +73,17 @@ for (const ratings of [{}, [], { 1: -1 }, { [anime.length + 1]: 0 }, { 1: "2" },
 assert.deepEqual(await vote(a, board), { matches: 0 });
 assert.notEqual(records[0].voter, a);
 assert.deepEqual(await vote(b, { ...board, 1: 4 }), { matches: 1 });
+assert.deepEqual(await top(), [{ id: 6, n: 2 }, { id: 1, n: 1 }]);
 assert.equal((await stats()).find(r => r.id === "2").n, 2);
 assert.deepEqual(await vote(b, { ...board, 5: 0 }), { matches: 0 });
 assert.deepEqual(await vote(b, { 1: 0 }), { matches: 0 });
+assert.deepEqual(await top(), [{ id: 1, n: 2 }, { id: 6, n: 1 }]);
 assert.equal((await stats()).find(r => r.id === "2").n, 1);
 assert.equal(records.length, 2);
 for (let i = 0; i < 510; i++) db.insert("ballots", {voter: randomUUID(), ratings: JSON.stringify(board)});
 db.insert("ballots", { ...records[1], ratings: JSON.stringify(board) });
 assert.deepEqual(await vote(a, board), { matches: 510 });
+assert.deepEqual(await top(), [{ id: 1, n: 512 }, { id: 6, n: 511 }]);
 assert.equal((await stats()).find(r => r.id === "2").n, 511);
 const mixed = { 258: 0, 44: 1, 266: 2, [added.find(a => a.kind === "OVA").id]: 3, [anime.length]: 4 };
 assert.deepEqual(await vote(a, mixed), { matches: 0 });
@@ -87,3 +92,22 @@ assert.equal((await stats()).find(r => r.id === String(anime.length) && r.tier =
 await vote(a, Object.fromEntries(anime.map(a => [a.id, 1])));
 assert.equal(new Set((await stats()).map(r => r.id)).size, anime.length);
 console.log("PASS: private stats, validation, changes, five-tier matches, paging, duplicate suppression");
+
+// A single cutoff applies to the entire year, including films and OVAs.
+records.length = 0;
+const leaders = [1, 4, 7, 10].map(m => anime.filter(a => a.m === m).at(-1).id);
+await vote(a, Object.fromEntries(anime.map(a => [a.id, 0])));
+await vote(b, Object.fromEntries(leaders.map(id => [id, 0])));
+const publicRows = await top();
+assert.deepEqual(publicRows, [
+  ...leaders.map(id => ({ id, n: 2 })),
+  ...anime.slice(0, 16).map(a => ({ id: a.id, n: 1 })),
+]);
+assert.deepEqual(await request({ action: "top20", tier: 1, limit: 999 }), publicRows);
+assert.deepEqual(await request({ action: "top20", voter: b, ratings: { 1: 4 } }), publicRows);
+await request({ action: "stats" }, null, "POST", 400);
+await request({ action: "top20" }, "Bearer bad", "POST", 403);
+await vote(a, { 1: 3 });
+assert.deepEqual(await top(), leaders.map(id => ({ id, n: 1 })));
+assert.equal((await stats()).find(r => r.id === "1").tier, 3);
+console.log("PASS: one annual public top 20, tie cutoff, no zero votes or private fields");

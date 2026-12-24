@@ -14,21 +14,27 @@ const data = JSON.parse(read("app/anime.json"));
 // Cloud functions run independently of the front-end module tree.
 const vote = read("cn/vote.ts")
   .replace('import anime from "../app/anime.json" with { type: "json" };', "")
+  .replace('import { annualTop } from "../app/api/vote/top20.ts";',
+    read("app/api/vote/top20.ts").replace("export function", "function"))
   .replace("const titleCount = anime.length;", "const titleCount = " + data.length + ";");
 assert.ok(data.every((a, i) => a.id === i + 1));
-assert.ok(!vote.includes("anime.json") && vote.includes("const titleCount = " + data.length + ";"));
-const page = read("app/page.tsx")
+assert.ok(!vote.includes("anime.") && vote.includes("function annualTop("));
+const page = path => read(path)
   .replace('"use client";', "")
-  .replace('from "./anime.json"', 'from "../lib/anime"')
-  .replace('from "./catalog"', 'from "../lib/catalog"')
+  .replace(/from "\.\.?\/anime.json"/, 'from "../lib/anime"')
+  .replace(/from "\.\.?\/(catalog|common)"/g, 'from "../lib/$1"')
   .replace('from "./poster"', 'from "../lib/poster"')
   .replace('"/api/vote"', '"/func/vote"');
-assert.ok(page.includes('"/func/vote"') && !page.includes('"/api/vote"'));
+for (const [name, path] of [["Index", "app/page.tsx"], ["Top20", "app/top20/page.tsx"]]) {
+  const source = page(path);
+  assert.ok(source.includes('"/func/vote"') && !source.includes('"/api/vote"'));
+  put("pages/" + name + ".tsx", source);
+}
 put("lib/anime.ts", "export default " + JSON.stringify(data) + ";\n");
 put("lib/catalog.ts", read("app/catalog.ts"));
+put("lib/common.tsx", read("app/common.tsx"));
 put("lib/poster.ts", read("app/poster.ts"));
 put("lib/homeQr.ts", read("app/homeQr.ts"));
-put("pages/Index.tsx", page);
 put("index.css", read("app/globals.css") + "\n" + read("cn/footer.css"));
 put("public/favicon.svg", read("public/favicon.svg"));
 put("backend/func/vote.ts", vote);

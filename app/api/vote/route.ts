@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import anime from "../../anime.json";
 import { matchSql, statsSql } from "./queries";
+import { annualTop } from "./top20";
 
 const json = (data: unknown, status = 200) =>
   Response.json(data, {
@@ -19,9 +20,14 @@ export async function POST(req: Request) {
   if (!req.headers.get("content-type")?.startsWith("application/json"))
     return json(null, 415);
   const input = (await req.json().catch(() => null)) as {
+    action?: string;
     voter: string;
     ratings: Record<string, number>;
   } | null;
+  if (input?.action === "top20") {
+    const { results } = await db.prepare(statsSql).all<{ id: string; tier: number; n: number }>();
+    return json(annualTop(anime.length, results));
+  }
   if (
     !input ||
     typeof input.voter !== "string" ||

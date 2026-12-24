@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import anime from "./anime.json";
 import { findShows, formats, indexCatalog, releaseDate, type Show } from "./catalog";
+import { Brand, Cover } from "./common";
 import { makePoster } from "./poster";
 import {
   ArrowRight,
@@ -13,6 +14,7 @@ import {
   X,
   Undo2,
   Star,
+  Trophy,
   ImageDown,
 } from "lucide-react";
 
@@ -51,20 +53,6 @@ const list: Show[] = anime
       (highlights.indexOf(b.id) + 1 || 999),
   );
 const catalog = indexCatalog(list);
-function Cover({ a }: { a: Show }) {
-  return (
-    <span className="cover">
-      <em aria-hidden="true">{a.t}</em>
-      <img
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        src={a.p}
-        alt=""
-        onError={(e) => (e.currentTarget.hidden = true)}
-      />
-    </span>
-  );
-}
 function Op({ a }: { a: Show }) {
   return (
     <a
@@ -369,13 +357,10 @@ export default function Home() {
     <>
       <header>
         <div>
-          <a href="/" className="logo">
-            <span>
-              <Play fill="white" size={19} />
-            </span>
-            番top20
+          <Brand />
+          <a className="board-link" href="/top20">
+            <Trophy size={16} />年度夯榜
           </a>
-          <b>ANIME / 2026</b>
           <button className="share" onClick={share}>
             <Share2 size={16} />
             {finished ? "分享长图" : "分享网站"}
@@ -463,7 +448,7 @@ export default function Home() {
                       search("");
                     }}
                   >
-                    {n}–{n + 2}月
+                    {n}月
                     {selected.some(a => a.m === n) && (
                       <sup>{selected.filter(a => a.m === n).length}</sup>
                     )}
@@ -636,7 +621,7 @@ export default function Home() {
                   待排区 <small>还剩 {pending.length} 部</small>
                 </h3>
                 <div className="tray">{pending.map(tile)}</div>
-                <p>提交后匿名统计，重复提交会覆盖本浏览器上次的榜单。</p>
+                <p>「夯」票会计入公开的年度夯榜。重复提交会覆盖本浏览器上次的榜单。</p>
               </>
             )}
             <footer>
