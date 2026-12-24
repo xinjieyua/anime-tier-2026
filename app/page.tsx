@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import anime from "./anime.json";
+import { makePoster } from "./poster";
 import {
   ArrowRight,
   Search,
@@ -11,7 +12,7 @@ import {
   X,
   Undo2,
   Star,
-  Copy,
+  ImageDown,
 } from "lucide-react";
 
 const tiers = ["夯", "顶级", "人上人", "NPC", "拉"],
@@ -83,6 +84,109 @@ function Op({ a }: { a: Show }) {
     </a>
   );
 }
+
+function PosterDialog({ selected, board, close }: {
+  selected: Show[];
+  board: Board;
+  close: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [rows] = useState(() => tiers.map((label, tier) => ({
+    label,
+    shows: selected.filter(a => board[a.id] === tier),
+  })));
+  const [attempt, retry] = useState(0);
+  const [done, progress] = useState(0);
+  const [error, setError] = useState("");
+  const [image, setImage] = useState<{ src: string; file?: File; missing: number }>();
+  const filename = "番top20-2026年度动画榜.jpg";
+
+  useEffect(() => {
+    const box = dialog.current!;
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    if (box.showModal) box.showModal();
+    else box.setAttribute("open", "");
+    return () => {
+      box.close?.();
+      document.body.style.overflow = oldOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function generate() {
+      setError("");
+      progress(0);
+      try {
+        const { blob, missing } = await makePoster(rows, signal, progress);
+        if (signal.aborted) return;
+        // A real image with a data URL also works in mobile long-press menus.
+        const src = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+        if (signal.aborted) return;
+        let file: File | undefined;
+        try {
+          const candidate = new File([blob], filename, { type: blob.type });
+          if (navigator.canShare?.({ files: [candidate] })) file = candidate;
+        } catch { /* Saving via the image remains available. */ }
+        setImage({ src, file, missing });
+      } catch {
+        if (!signal.aborted) setError("生成失败，请重试或在系统浏览器中打开。");
+      }
+    }
+    generate();
+    return () => controller.abort();
+  }, [attempt, rows]);
+
+  async function shareFile() {
+    if (!image?.file) return;
+    try {
+      await navigator.share({ files: [image.file] });
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") setError("请长按图片保存，或下载后分享。");
+    }
+  }
+
+  return (
+    <dialog className="poster-dialog" ref={dialog} aria-label="榜单长图" onCancel={close}>
+      <div className="poster-head">
+        <strong>榜单长图</strong>
+        <button aria-label="关闭长图" onClick={close}><X size={22} /></button>
+      </div>
+      {image ? (
+        <>
+          <div className="poster-scroll">
+            <img src={image.src} alt="2026 年度动画五档榜单，底部附番top20首页二维码" />
+          </div>
+          <div className="poster-bottom">
+            <p>{error || "手机可长按保存图片，扫码就能去首页排榜。"}</p>
+            {image.missing > 0 && (
+              <p>{image.missing} 张封面未加载，已保留番名和档位。
+                <button onClick={() => { setImage(undefined); retry(n => n + 1); }}>重新生成</button>
+              </p>
+            )}
+            <div className="poster-actions">
+              <a className="primary" href={image.src} download={filename}><ImageDown size={18} />下载长图</a>
+              {image.file && <button className="share" onClick={shareFile}><Share2 size={17} />分享图片</button>}
+            </div>
+          </div>
+        </>
+      ) : (
+        <div className="poster-wait" role="status">
+          {error ? <><p>{error}</p><button className="primary" onClick={() => retry(n => n + 1)}>重新生成</button></> :
+            <><progress value={done} max={selected.length} /><p>正在生成长图 · {done} / {selected.length}</p></>}
+        </div>
+      )}
+    </dialog>
+  );
+}
+
 function Admin() {
   const [rows, set] = useState<{ id: string; tier: number; n: number }[]>([]),
     [msg, say] = useState("");
@@ -150,6 +254,7 @@ function Admin() {
   );
 }
 export default function Home() {
+  const [showPoster, setShowPoster] = useState(false);
   const [mode, go] = useState("pick"),
     [m, month] = useState(1),
     [query, search] = useState(""),
@@ -231,17 +336,17 @@ export default function Home() {
       wait(false);
     }
   }
-  async function share(result = false) {
-    const url =
-      location.origin +
-      "/" +
-      (result
-        ? "#list=" +
-          selected.map((a) => board[a.id] + a.id.toString(36)).join(".")
-        : "");
+  const finished = mode === "done" || mode === "shared";
+  async function share() {
+    say("");
+    if (finished) {
+      setShowPoster(true);
+      return;
+    }
+    const url = location.origin + "/";
     try {
       await navigator.clipboard.writeText(url);
-      say(result ? "已复制我的榜单链接" : "已复制网站链接");
+      say("已复制网站链接");
     } catch {
       prompt("复制链接", url);
     }
@@ -269,15 +374,12 @@ export default function Home() {
             <span>
               <Play fill="white" size={19} />
             </span>
-            番评社
+            番top20
           </a>
           <b>ANIME / 2026</b>
-          <button
-            className="share"
-            onClick={() => share(mode === "done" || mode === "shared")}
-          >
+          <button className="share" onClick={share}>
             <Share2 size={16} />
-            分享{mode === "done" || mode === "shared" ? "榜单" : "网站"}
+            {finished ? "分享长图" : "分享网站"}
           </button>
         </div>
       </header>
@@ -545,7 +647,7 @@ export default function Home() {
                     <button
                       className="primary"
                       disabled={busy || !!pending.length}
-                      onClick={() => (mode === "rank" ? submit() : share(true))}
+                      onClick={() => (mode === "rank" ? submit() : share())}
                     >
                       {mode === "rank" ? (
                         busy ? (
@@ -555,8 +657,8 @@ export default function Home() {
                         )
                       ) : (
                         <>
-                          <Copy size={16} />
-                          复制榜单链接
+                          <ImageDown size={18} />
+                          保存榜单长图
                         </>
                       )}
                     </button>
@@ -576,6 +678,7 @@ export default function Home() {
           </>
         )}
       </main>
+      {showPoster && <PosterDialog selected={selected} board={board} close={() => setShowPoster(false)} />}
       {msg && (
         <button className="toast" onClick={() => say("")}>
           {msg}　×

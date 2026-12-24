@@ -17,16 +17,19 @@ assert.ok(vote.includes("const titleCount = " + data.length + ";"));
 const page = read("app/page.tsx")
   .replace('"use client";', "")
   .replace('from "./anime.json"', 'from "../lib/anime"')
+  .replace('from "./poster"', 'from "../lib/poster"')
   .replace('"/api/vote"', '"/func/vote"');
 assert.ok(page.includes('"/func/vote"') && !page.includes('"/api/vote"'));
 put("lib/anime.ts", "export default " + JSON.stringify(data) + ";\n");
+put("lib/poster.ts", read("app/poster.ts"));
+put("lib/homeQr.ts", read("app/homeQr.ts"));
 put("pages/Index.tsx", page);
 put("index.css", read("app/globals.css") + "\n" + read("cn/footer.css"));
 put("public/favicon.svg", read("public/favicon.svg"));
 put("backend/func/vote.ts", vote);
 put("talizen.config.ts", `export default {
   metadata: {
-    title: "番评社 · 2026 年度动画从夯到拉",
+    title: "番top20 · 2026 年度动画从夯到拉",
     description: "选出今年看过的动画，排出你的年度榜单，看看有多少人和你五档都撞番。",
     icons: { icon: "/favicon.svg" },
   },
