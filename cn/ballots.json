@@ -1,0 +1,19 @@
+{
+  "name": "年度动画评分",
+  "desc": "匿名浏览器标识摘要与最新榜单",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "voter": {
+        "type": "string"
+      },
+      "ratings": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "voter",
+      "ratings"
+    ]
+  }
+}

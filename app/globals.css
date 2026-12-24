@@ -425,6 +425,9 @@ h2 {
   width: max-content;
   max-width: 90%;
 }
+.stats-table {
+  overflow: auto;
+}
 table {
   width: 100%;
   background: white;

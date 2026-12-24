@@ -1,8 +1,33 @@
 # 番评社 · 2026 年度动画从夯到拉
 
+[打开国内站](https://qihkmznfq6he.site.creght.cn/)
+
 一月、四月、七月、十月番单，按首播季度整理。点选或拖放排榜，完成后复制带榜单的链接。链接片段含所选条目和档位，收到链接的人可查看。首页分享只复制站点地址。
 
-## 开发
+## 国内站维护
+
+国内站由 Creght 托管。页面、番单和样式来自 `app/`，同域接口 `/func/vote` 使用 `cn/vote.ts` 和项目的 `ballots` 数据表。它和旧版 Sites 的 D1 数据库相互独立，跨域不会自动同步草稿、投票或统计。分享链接里的 `#list=...` 片段兼容两个版本。
+
+使用 Node 24 和 Creght CLI。执行 `creght login` 后用 `creght project list` 查找项目。首次连接工作目录时在仓库根目录运行 `creght pull --site_id=<项目ID>/<站点ID> --dir=work/china`。仅为新建的空项目执行以下初始化。请把尖括号里的内容换成实际 ID。
+
+```sh
+creght table create --site_id=<项目ID>/<站点ID> --key=ballots --name=年度动画评分 --schema=cn/ballots.json
+creght env set ADMIN_KEY --dir work/china --type secret
+```
+
+在隐藏提示中输入独立的长随机密钥，保存在本机安全位置。不要提交密钥或将其存放在上传目录中。后续更新前先同步远端，检查编辑器里是否有需要保留的改动。`prepare.mjs` 会用仓库源文件重新生成页面、样式、配置、番单、图标和函数。新增番剧时保持连续 ID，并同步修改 `cn/vote.ts` 中的条目数。
+
+```sh
+creght pull --dir work/china
+node cn/check.mjs
+node cn/prepare.mjs
+creght diff --dir work/china
+creght push --dir work/china
+```
+
+验证预览后，用 `creght publish --site_id=<项目ID>/<站点ID>` 上线。预览和正式站共用项目数据表，`node cn/check.mjs` 只在内存中测试，不会向线上写入记录。
+
+## 旧版 Sites 开发
 
 使用 Node 24 和 npm。执行 npm ci、npm run build。使用 npx wrangler d1 migrations apply DB --local --config dist/server/wrangler.json --persist-to .wrangler/state 应用本地迁移，再执行 npm start。在本地 Worker 的环境中设置 ADMIN_KEY，用长随机字符串，切勿提交密钥。执行 node check.mjs 验证 SQLite 匹配和统计逻辑。
 

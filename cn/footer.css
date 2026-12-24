@@ -1,0 +1,30 @@
+/* Leave space for the free host's lower-right badge. */
+footer > div {
+  padding-right: max(0px, calc(208px - (100vw - min(1160px, 92vw)) / 2));
+}
+@media (max-width: 760px) {
+  footer {
+    padding-bottom: calc(46px + env(safe-area-inset-bottom));
+  }
+  footer > div {
+    height: 64px;
+    padding-right: 0;
+  }
+  .quick {
+    bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+  main {
+    padding-bottom: calc(210px + env(safe-area-inset-bottom));
+  }
+  .toast {
+    bottom: calc(180px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 355px) {
+  footer .primary {
+    padding: 10px;
+  }
+  footer .next {
+    gap: 1px;
+  }
+}

@@ -28,6 +28,17 @@ const ops: Record<number, string> = {
 };
 type Show = (typeof anime)[number];
 type Board = Record<number, number>;
+const voteUrl = "/api/vote";
+
+// Some in-app browsers still only expose getRandomValues.
+function browserId() {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 15) | 64;
+  bytes[8] = (bytes[8] & 63) | 128;
+  const hex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+  return [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join("-");
+}
 const highlights = [
   11, 6, 10, 12, 16, 29, 25, 21, 79, 109, 67, 78, 140, 172, 171, 212,
 ];
@@ -83,12 +94,15 @@ function Admin() {
           e.preventDefault();
           const key = new FormData(e.currentTarget).get("key");
           try {
-            const r = await fetch("/api/vote", {
+            const r = await fetch(voteUrl, {
               method: "POST",
-              headers: { Authorization: "Bearer " + key },
+              headers: { Authorization: "Bearer " + String(key).trim(), "Content-Type": "application/json" },
+              body: "{}",
             });
             if (!r.ok) throw Error();
-            set(await r.json());
+            const stats = await r.json();
+            if (!Array.isArray(stats)) throw Error();
+            set(stats);
             say("已更新");
           } catch {
             say("请检查密钥或网络");
@@ -100,7 +114,7 @@ function Admin() {
       </form>
       {msg}
       {msg === "已更新" && (
-        <div style={{ overflow: "auto" }}>
+        <div className="stats-table">
           <table>
             <thead>
               <tr>
@@ -200,14 +214,16 @@ export default function Home() {
     wait(true);
     say("");
     try {
-      const voter = (localStorage.voter26 ||= crypto.randomUUID());
-      const r = await fetch("/api/vote", {
+      const voter = (localStorage.voter26 ||= browserId());
+      const r = await fetch(voteUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ voter, ratings: board }),
       });
       if (!r.ok) throw Error();
-      count(((await r.json()) as { matches: number }).matches);
+      const result = await r.json() as { matches: number };
+      if (!Number.isSafeInteger(result?.matches)) throw Error();
+      count(result.matches);
       step("done");
     } catch {
       say("未能提交，榜单已保存在本机。请稍后重试。");
