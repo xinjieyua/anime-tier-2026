@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import anime from "./anime.json";
+import { findShows, formats, indexCatalog, releaseDate, type Show } from "./catalog";
 import { makePoster } from "./poster";
 import {
   ArrowRight,
@@ -17,7 +18,7 @@ import {
 
 const tiers = ["夯", "顶级", "人上人", "NPC", "拉"],
   months = [1, 4, 7, 10];
-const names = ["一月", "四月", "七月", "十月"];
+const names = ["第一季度", "第二季度", "第三季度", "第四季度"];
 const ops: Record<number, string> = {
   11: "BV1iz6oBWEGJ",
   6: "BV1v1kNBLE96",
@@ -27,7 +28,6 @@ const ops: Record<number, string> = {
   29: "BV1xqrjB4ENS",
   21: "BV1dpvmB1EU6",
 };
-type Show = (typeof anime)[number];
 type Board = Record<number, number>;
 const voteUrl = "/api/vote";
 
@@ -43,17 +43,18 @@ function browserId() {
 const highlights = [
   11, 6, 10, 12, 16, 29, 25, 21, 79, 109, 67, 78, 140, 172, 171, 212,
 ];
-const list = anime
+const list: Show[] = anime
   .slice()
   .sort(
     (a, b) =>
       (highlights.indexOf(a.id) + 1 || 999) -
       (highlights.indexOf(b.id) + 1 || 999),
   );
+const catalog = indexCatalog(list);
 function Cover({ a }: { a: Show }) {
   return (
     <span className="cover">
-      <em>{a.t}</em>
+      <em aria-hidden="true">{a.t}</em>
       <img
         loading="lazy"
         referrerPolicy="no-referrer"
@@ -258,6 +259,7 @@ export default function Home() {
   const [mode, go] = useState("pick"),
     [m, month] = useState(1),
     [query, search] = useState(""),
+    [format, setFormat] = useState("全部"),
     [only, filter] = useState(false);
   const [board, set] = useState<Board>({}),
     [active, pick] = useState(0),
@@ -291,12 +293,9 @@ export default function Home() {
   }, [board, ready]);
   const selected = list.filter((a) => a.id in board),
     pending = selected.filter((a) => board[a.id] === -1);
-  const q = query.trim().toLowerCase().replace(/\s/g, "");
-  const shows = list.filter(
-    (a) =>
-      (only ? a.id in board : q || a.m === m) &&
-      (!q || (a.t + " " + a.g).toLowerCase().replace(/\s/g, "").includes(q)),
-  );
+  const q = query.trim();
+  const results = findShows(catalog, q, m, only ? board : undefined);
+  const shows = format === "全部" ? results : results.filter(r => r.format === format);
   const current = selected.find((a) => a.id === active);
   function step(s: string) {
     go(s);
@@ -394,7 +393,7 @@ export default function Home() {
                 <h1>
                   年度动画<span>从夯到拉</span>
                 </h1>
-                <p>选出今年看过的番，排出你的年度榜单。</p>
+                <p>选出看过的番剧、剧场版和 OVA，排出你的年度榜单。</p>
               </div>
               <svg
                 className="mascot"
@@ -450,25 +449,32 @@ export default function Home() {
               </svg>
             </section>
             <section className="tools">
-              <nav>
+              <nav aria-label="按上映季度选番">
                 {months.map((n, i) => (
                   <button
                     key={n}
+                    title={names[i]}
+                    aria-pressed={!only && !q && m === n}
                     className={!only && !q && m === n ? "on" : ""}
                     onClick={() => {
                       month(n);
+                      if (only) setFormat("全部");
                       filter(false);
                       search("");
                     }}
                   >
-                    {names[i]}
-                    <sup>{selected.filter((a) => a.m === n).length || ""}</sup>
+                    {n}–{n + 2}月
+                    {selected.some(a => a.m === n) && (
+                      <sup>{selected.filter(a => a.m === n).length}</sup>
+                    )}
                   </button>
                 ))}
                 <button
                   className={only ? "on" : ""}
+                  aria-pressed={only}
                   onClick={() => {
                     filter(!only);
+                    setFormat("全部");
                     search("");
                   }}
                 >
@@ -478,9 +484,12 @@ export default function Home() {
               <label>
                 <Search size={18} />
                 <input
-                  placeholder="搜索全年番名 / 类型"
+                  placeholder="搜索全年番名 / 别名 / 类型"
                   value={query}
-                  onChange={(e) => search(e.target.value)}
+                  onChange={(e) => {
+                    search(e.target.value);
+                    setFormat("全部");
+                  }}
                 />
                 {query && (
                   <button aria-label="清除" onClick={() => search("")}>
@@ -489,18 +498,25 @@ export default function Home() {
                 )}
               </label>
             </section>
-            <h3>
-              {only
-                ? "已选动画"
-                : q
-                  ? "全年搜索"
-                  : names[months.indexOf(m)] + "新番"}{" "}
-              <small>{shows.length} 部</small>
-            </h3>
+            <div className="catalog-head">
+              <h3 aria-live="polite">
+                {only ? "已选动画" : q ? "全年搜索" : names[months.indexOf(m)]}{" "}
+                <small>{shows.length} 部</small>
+              </h3>
+              <div className="formats" role="group" aria-label="作品类型">
+                {formats.map(name => (
+                  <button key={name} aria-pressed={format === name} onClick={() => setFormat(name)}>
+                    {name}
+                    <span>{name === "全部" ? results.length : results.filter(r => r.format === name).length}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
             <div className="grid">
-              {shows.map((a) => (
+              {shows.map(({ a, alias }) => (
                 <article key={a.id} className={a.id in board ? "yes" : ""}>
                   <button
+                    title={a.t}
                     aria-pressed={a.id in board}
                     onClick={() => toggle(a.id)}
                   >
@@ -508,7 +524,14 @@ export default function Home() {
                     <i>
                       {a.id in board && <Check size={17} strokeWidth={4} />}
                     </i>
-                    <strong>{a.t}</strong>
+                    {a.date ? (
+                      <span className="release">
+                        <b>{a.kind}</b>
+                        <time dateTime={a.date}>{releaseDate(a.date)}</time>
+                      </span>
+                    ) : (q || only) && <span className="release">番剧 · {names[months.indexOf(a.m)]}</span>}
+                    <strong className={q ? "full-title" : ""}>{a.t}</strong>
+                    {alias && <span className="alias">又名：{alias}</span>}
                   </button>
                   <Op a={a} />
                 </article>
@@ -516,13 +539,13 @@ export default function Home() {
             </div>
             {!shows.length && (
               <p>
-                {only && !q
-                  ? "还没有选番，点月份去逛逛吧。"
+                {results.length ? "这个分类下暂无作品，试试「全部」。"
+                  : only && !q ? "还没有选番，点季度去逛逛吧。"
                   : "没找到，试试更短的关键词。"}
               </p>
             )}
             <p className="source">
-              番表与封面索引来自{" "}
+              番表与封面索引参考{" "}
               {months.map((n) => (
                 <a
                   key={n}
@@ -533,7 +556,7 @@ export default function Home() {
                   Yuc {n} 月　
                 </a>
               ))}{" "}
-              · OP 在 B 站打开
+              <a href="https://yuc.wiki/sp/">剧场版与 OVA</a> 及各作品官网 · OP 在 B 站打开
             </p>
             <footer>
               <div>
@@ -548,7 +571,7 @@ export default function Home() {
                       window.scrollTo(0, 0);
                     }}
                   >
-                    {names[months.indexOf(m) + 1]}新番
+                    下一季度
                     <ChevronRight size={16} />
                   </button>
                 )}

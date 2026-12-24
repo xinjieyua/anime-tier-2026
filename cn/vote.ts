@@ -1,6 +1,7 @@
 import type { TalizenFuncContext } from "talizen/func-runtime";
+import anime from "../app/anime.json" with { type: "json" };
 
-const titleCount = 265;
+const titleCount = anime.length;
 type Board = Record<string, number>;
 type Ballot = { voter: string; ratings: string; id: string };
 type Vote = { voter: string; ratings: Board };

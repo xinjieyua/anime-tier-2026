@@ -11,16 +11,21 @@ for (const dir of ["pages", "lib", "backend/func", "public"]) {
 }
 
 const data = JSON.parse(read("app/anime.json"));
-const vote = read("cn/vote.ts");
+// Cloud functions run independently of the front-end module tree.
+const vote = read("cn/vote.ts")
+  .replace('import anime from "../app/anime.json" with { type: "json" };', "")
+  .replace("const titleCount = anime.length;", "const titleCount = " + data.length + ";");
 assert.ok(data.every((a, i) => a.id === i + 1));
-assert.ok(vote.includes("const titleCount = " + data.length + ";"));
+assert.ok(!vote.includes("anime.json") && vote.includes("const titleCount = " + data.length + ";"));
 const page = read("app/page.tsx")
   .replace('"use client";', "")
   .replace('from "./anime.json"', 'from "../lib/anime"')
+  .replace('from "./catalog"', 'from "../lib/catalog"')
   .replace('from "./poster"', 'from "../lib/poster"')
   .replace('"/api/vote"', '"/func/vote"');
 assert.ok(page.includes('"/func/vote"') && !page.includes('"/api/vote"'));
 put("lib/anime.ts", "export default " + JSON.stringify(data) + ";\n");
+put("lib/catalog.ts", read("app/catalog.ts"));
 put("lib/poster.ts", read("app/poster.ts"));
 put("lib/homeQr.ts", read("app/homeQr.ts"));
 put("pages/Index.tsx", page);

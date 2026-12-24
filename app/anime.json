@@ -1803,7 +1803,15 @@
   "m": 10,
   "t": "被流放的超能附魔师 讴歌随心所欲的第二人生",
   "p": "https://i0.hdslb.com/bfs/new_dyn/68ce4161fc56cf963655e486cabb13b0512995925.jpg",
-  "g": "奇幻/冒险/喜剧"
+  "g": "奇幻/冒险/喜剧",
+  "aliases": [
+   "被流放的开挂魔术师讴歌随心所欲第二人生",
+   "被流放的开挂魔术师讴歌随心所欲的第二人生",
+   "被流放的开挂赋予魔术师随心所欲地享受第二人生",
+   "被流放的作弊赋予魔术师讴歌随心所欲的第二人生",
+   "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。",
+   "チー付与"
+  ]
  },
  {
   "id": 259,
@@ -1853,5 +1861,816 @@
   "t": "神秘面包小子",
   "p": "https://i0.hdslb.com/bfs/new_dyn/293f84d65cc84f552b750798930bc5c4512995925.jpg",
   "g": "奇妙日常/治愈"
+ },
+ {
+  "id": 266,
+  "m": 1,
+  "t": "迷宫指南",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/4b03fc5ff3d112f02caf62e28e715331512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-01-01",
+  "aliases": [
+   "迷宫的栞",
+   "迷宮のしおり"
+  ]
+ },
+ {
+  "id": 267,
+  "m": 1,
+  "t": "杀戮轮回",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/af53f5e22a7907174e12f2a58d91d451512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-01-09",
+  "aliases": [
+   "ALL YOU NEED IS KILL",
+   "明日边缘"
+  ]
+ },
+ {
+  "id": 268,
+  "m": 1,
+  "t": "最强王图鉴 ～The Ultimate Tournament～ 特别篇",
+  "p": "https://www.gakken.co.jp/ja/news/20249370289940374/main/05/teaserItems1/00/binaryNodeName/20260122_001.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-01-23",
+  "aliases": [
+   "最強王図鑑 特別編 テッペン決めようか！"
+  ],
+  "ticket": true
+ },
+ {
+  "id": 269,
+  "m": 1,
+  "t": "祈念守护人",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/0d653f9dbf8ed66a0da661ceabaec271512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-01-30",
+  "aliases": [
+   "祈念之树",
+   "楠木守护人",
+   "クスノキの番人"
+  ]
+ },
+ {
+  "id": 270,
+  "m": 1,
+  "t": "少女与战车 lovelove大作战#2",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/7aaa24a7d249d7db95c30ba684e55ad5512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-01-30",
+  "aliases": [
+   "少女与战车 更加相亲相爱作战 第2幕"
+  ]
+ },
+ {
+  "id": 271,
+  "m": 1,
+  "t": "机动战士高达 闪光的哈萨维 喀耳刻的魔女",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/6d7f8b7f583f4836824c7e9111e550e3512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-01-30",
+  "aliases": [
+   "机动战士GUNDAM 闪光的哈萨维 喀耳刻的魔女",
+   "闪光的哈萨维 第二部",
+   "高达 哈撒维"
+  ]
+ },
+ {
+  "id": 272,
+  "m": 1,
+  "t": "银河特急 银河地铁 总集篇剧场版",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/432b9a1fd830d488ffd7846ef3f64173512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-02-06",
+  "aliases": [
+   "银河特急 Milky Subway",
+   "银河特急 银河地铁"
+  ]
+ },
+ {
+  "id": 273,
+  "m": 1,
+  "t": "我心里危险的东西 剧场版",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/c2464322ced9f1321155fc3aa66cade8512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-02-13",
+  "aliases": [
+   "我内心的糟糕念头 剧场版",
+   "我心危",
+   "僕の心のヤバイやつ"
+  ]
+ },
+ {
+  "id": 274,
+  "m": 1,
+  "t": "银魂 剧场版 吉原大炎上",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/7f3aa0fc49d6dbc8cc0b5a38e284d919512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-02-13",
+  "aliases": [
+   "银魂 吉原大炎上"
+  ]
+ },
+ {
+  "id": 275,
+  "m": 1,
+  "t": "永远的大和号 REBEL3199 第5章",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/5ea250e968f0160697a6da8ca8b6f8eb512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-02-20",
+  "aliases": [
+   "永远的大和号 第五章 白热的银河大战",
+   "宇宙战舰大和号"
+  ]
+ },
+ {
+  "id": 276,
+  "m": 1,
+  "t": "超时空辉夜姬",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/170db55d1269e7fabdeb96fc86036a56512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-02-20",
+  "aliases": [
+   "超辉夜姬！",
+   "超时空辉耀姬！",
+   "超かぐや姫！",
+   "Cosmic Princess Kaguya!"
+  ]
+ },
+ {
+  "id": 277,
+  "m": 1,
+  "t": "哆啦A梦 剧场版 新·大雄的海底鬼岩城",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/2bec83b26d070caed2533756430fc07b512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-02-27",
+  "aliases": [
+   "哆啦A梦 新大雄的海底鬼岩城",
+   "机器猫",
+   "多啦A梦"
+  ]
+ },
+ {
+  "id": 278,
+  "m": 1,
+  "t": "关于我转生变成史莱姆这档事 剧场版 苍海之泪篇",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/f5c8eb0d8006700ad718065d9d9bfe70512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-02-27",
+  "aliases": [
+   "转生史莱姆 苍海之泪篇",
+   "关于我转生变成史莱姆这档事 苍海之泪篇",
+   "萌王"
+  ]
+ },
+ {
+  "id": 279,
+  "m": 1,
+  "t": "花绿青绽放的黎明",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/a4166637b2517030a498541f88b68a65512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-03-06",
+  "aliases": [
+   "花绿青绽放之时",
+   "花緑青が明ける日に"
+  ]
+ },
+ {
+  "id": 280,
+  "m": 1,
+  "t": "少女与战车 lovelove大作战#3",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/6c09965b00ebe88434f64926076c6667512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-03-06",
+  "aliases": [
+   "少女与战车 更加相亲相爱作战 第3幕"
+  ]
+ },
+ {
+  "id": 281,
+  "m": 1,
+  "t": "绽放的巴黎之星",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/24e20fef1801604e8c41b005c44659af512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-03-13",
+  "aliases": [
+   "巴黎绽放的星星"
+  ]
+ },
+ {
+  "id": 282,
+  "m": 1,
+  "t": "秘密的偶像公主 剧场版",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/796cecbcbe28a8afc298ad09eb2353e1512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-03-13",
+  "aliases": [
+   "秘密的偶像公主 满开荧光幻彩演唱会"
+  ]
+ },
+ {
+  "id": 283,
+  "m": 1,
+  "t": "暗杀教室 剧场版 大家的时间",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/d980ea8448a8a889aa75c3600c387c80512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-03-20",
+  "aliases": [
+   "暗杀教室 我们的时光",
+   "暗杀教室 大家的时间"
+  ]
+ },
+ {
+  "id": 284,
+  "m": 1,
+  "t": "おしり前マン ～復活のおしり前帝国～",
+  "p": "https://saigate.co.jp/oshirifront/image/mainimg.webp",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-03-20",
+  "aliases": [
+   "复活的屁屁前帝国",
+   "おしり前マン"
+  ],
+  "ticket": true
+ },
+ {
+  "id": 285,
+  "m": 1,
+  "t": "烟囱小镇的普佩尔 约定的钟楼",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/276f20cf6f511730dfae424904fecf78512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-03-27",
+  "aliases": [
+   "烟囱小镇的普佩 约定的钟楼"
+  ]
+ },
+ {
+  "id": 286,
+  "m": 1,
+  "t": "偶像大师 百万现场 OVA 终有一天、站在正中央",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/222184d3a78dea8478975399670b505d512995925.jpg",
+  "g": "OVA",
+  "kind": "OVA",
+  "date": "2026-03-27",
+  "aliases": [
+   "偶像大师 百万人演唱会！",
+   "アイドルマスター ミリオンライブ！～いつか、真ん中で～"
+  ]
+ },
+ {
+  "id": 287,
+  "m": 4,
+  "t": "转生恶女的黑历史 OAD",
+  "p": "https://www.hakusensha.co.jp/wp_hakusensha/postimage/2026/02/9784592106418.jpg",
+  "g": "OVA",
+  "kind": "OVA",
+  "date": "2026-04-03",
+  "aliases": [
+   "転生悪女の黒歴史"
+  ],
+  "ticket": true
+ },
+ {
+  "id": 288,
+  "m": 4,
+  "t": "名侦探柯南 M29 高速公路的堕天使",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/0de4e72f29a69257421e97fd2c1353dc512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-04-10",
+  "aliases": [
+   "名侦探柯南 高速公路的堕天使",
+   "名侦探柯南 高速公路上的堕天使",
+   "柯南M29",
+   "名探偵コナン ハイウェイの堕天使"
+  ]
+ },
+ {
+  "id": 289,
+  "m": 4,
+  "t": "少女与战车 lovelove大作战#4",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/5bf135efc204b47e19bbed57bf495a5e512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-04-10",
+  "aliases": [
+   "少女与战车 更加相亲相爱作战 第4幕"
+  ]
+ },
+ {
+  "id": 290,
+  "m": 4,
+  "t": "吹响吧上低音号 最终乐章 前篇",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/12142772b785122f834c6864374b2dc4512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-04-24",
+  "aliases": [
+   "吹响吧悠风号 最终乐章 前篇",
+   "吹响吧！上低音号 前篇",
+   "響け！ユーフォニアム 前編"
+  ]
+ },
+ {
+  "id": 291,
+  "m": 4,
+  "t": "百姓贵族 第3季 OAD",
+  "p": "https://www.shinshokan.co.jp/images/book/669147.jpg",
+  "g": "OVA",
+  "kind": "OVA",
+  "date": "2026-04-24",
+  "aliases": [
+   "百姓贵族 3rd Season 未播篇",
+   "百姓貴族"
+  ],
+  "ticket": true
+ },
+ {
+  "id": 292,
+  "m": 4,
+  "t": "魔法科高中的劣等生 剧场版 四叶继承篇",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/661163dce52e6d44a331d1e6fe60c9d3512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-05-08",
+  "aliases": [
+   "魔法科高中的劣等生 四叶继承篇",
+   "魔劣"
+  ]
+ },
+ {
+  "id": 293,
+  "m": 4,
+  "t": "Love Live! 莲之空女学院学园偶像俱乐部",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/9a4a305edf19ef0cf3965c717eb929e1512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-05-08",
+  "aliases": [
+   "Love Live! 莲之空女学院学园偶像俱乐部 Bloom Garden Party",
+   "莲团"
+  ]
+ },
+ {
+  "id": 294,
+  "m": 4,
+  "t": "机动警察 EZY File 1",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/08bf95b976a40b4f5e9f7da546cb2395512995925.jpg",
+  "g": "OVA",
+  "kind": "OVA",
+  "date": "2026-05-15",
+  "aliases": [
+   "机动警察 PATLABOR EZY File 1"
+  ]
+ },
+ {
+  "id": 295,
+  "m": 4,
+  "t": "异世界的安泰全看社畜 OVA",
+  "p": "https://iseshachi.com/wp-content/uploads/2026/01/3_____________________.jpg",
+  "g": "OVA",
+  "kind": "OVA",
+  "date": "2026-05-27",
+  "aliases": [
+   "异世界的处置依社畜而定 OVA",
+   "異世界の沙汰は社畜次第 思いを馳せました"
+  ],
+  "ticket": true
+ },
+ {
+  "id": 296,
+  "m": 4,
+  "t": "和机器人啪啪啪能算在经验人数里吗？？ OVA",
+  "p": "https://hanisuka.deregula.com/wp-content/uploads/132215e4245b5b7a3705929226f9e056.jpg",
+  "g": "OVA",
+  "kind": "OVA",
+  "date": "2026-05-27",
+  "aliases": [
+   "アンドロイドは経験人数に入りますか？？",
+   "和机器人做爱算在经验人数里吗"
+  ],
+  "ticket": true
+ },
+ {
+  "id": 297,
+  "m": 4,
+  "t": "物怪 剧场版 第三章 蛇神",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/18ec9bb8142d5bc6d1365943a36fcb6e512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-05-29",
+  "aliases": [
+   "怪化猫 剧场版 第三章 蛇神",
+   "物怪 第三章 蛇神",
+   "モノノ怪"
+  ]
+ },
+ {
+  "id": 298,
+  "m": 4,
+  "t": "面包超人 剧场版 潘坦与约定的星星",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/af093a64bd256dbf6f5520a2625c8856512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-06-26"
+ },
+ {
+  "id": 299,
+  "m": 4,
+  "t": "永远的大和号 REBEL3199 第6章",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/84f7abbdc80d8b1ba908327b0f48ca29512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-06-26",
+  "aliases": [
+   "永远的大和号 第六章 碧之迷宫",
+   "宇宙战舰大和号"
+  ]
+ },
+ {
+  "id": 300,
+  "m": 4,
+  "t": "Keroro军曹 新剧场版 复活速攻 地球灭亡大危机",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/3e2c7c8457d78e95ce5dcc96888e24a4512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-06-26",
+  "aliases": [
+   "青蛙军曹",
+   "军曹大电影"
+  ]
+ },
+ {
+  "id": 301,
+  "m": 7,
+  "t": "靠死亡游戏混饭吃 44:CLOUDY BEACH",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/58eb6ffc0bb7804d904b73e00014321b512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-07-10",
+  "aliases": [
+   "死亡游戏谋生 44 CLOUDY BEACH",
+   "死亡遊戯で飯を食う。"
+  ]
+ },
+ {
+  "id": 302,
+  "m": 7,
+  "t": "与你、烟花与约定",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/74fd78e64c276a09120879ed0d79f773512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-07-17",
+  "aliases": [
+   "你与烟花与约定"
+  ]
+ },
+ {
+  "id": 303,
+  "m": 7,
+  "t": "吉伊卡哇 剧场版 人鱼岛的秘密",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/5bc7d9d0d8483c1cdad6fe832d88a1e7512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-07-24",
+  "aliases": [
+   "Chiikawa 人鱼岛的秘密",
+   "吉伊卡哇 人鱼岛的秘密",
+   "吉伊卡哇 人鱼之岛的秘密"
+  ]
+ },
+ {
+  "id": 304,
+  "m": 7,
+  "t": "蜡笔小新 剧场版 奇奇怪怪 我的妖怪假期",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/3ad53092985b0d2f85fa2812a41468f2512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-07-31",
+  "aliases": [
+   "蜡笔小新 奇奇怪怪 我的妖怪假期"
+  ]
+ },
+ {
+  "id": 305,
+  "m": 7,
+  "t": "看家",
+  "p": "https://www.cinemacafe.net/imgs/ogp_f/816473.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-08-01",
+  "aliases": [
+   "るすばん"
+  ],
+  "ticket": true
+ },
+ {
+  "id": 306,
+  "m": 7,
+  "t": "机动警察 EZY File 2",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/9f6a927a3789d54052c738a736e81f59512995925.jpg",
+  "g": "OVA",
+  "kind": "OVA",
+  "date": "2026-08-14",
+  "aliases": [
+   "机动警察 PATLABOR EZY File 2"
+  ]
+ },
+ {
+  "id": 307,
+  "m": 7,
+  "t": "不知火",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/417f2de1e41b6d2ea6365b923bd53abd512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-08-21",
+  "aliases": [
+   "しらぬひ"
+  ]
+ },
+ {
+  "id": 308,
+  "m": 7,
+  "t": "魔法少女小圆 剧场版 魔女之夜的回天",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/1d122c40cb8ea32504600733e65ceca4512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-08-28",
+  "aliases": [
+   "魔法少女小圆 瓦尔普吉斯的回天",
+   "魔法少女小圆 魔女之夜的回天",
+   "魔法少女まどか☆マギカ ワルプルギスの廻天"
+  ]
+ },
+ {
+  "id": 309,
+  "m": 7,
+  "t": "只狼 NO DEFEAT",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/e7f883c1f104c0b941242a1323fbe514512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-09-04",
+  "aliases": [
+   "SEKIRO NO DEFEAT",
+   "只狼 影逝二度"
+  ]
+ },
+ {
+  "id": 310,
+  "m": 7,
+  "t": "缎带英雄",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/3b410a7d8b82196b3a5c31563f7e2cbb512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-09-04",
+  "aliases": [
+   "THE RIBBON HERO",
+   "缎带骑士",
+   "リボンヒーロー"
+  ]
+ },
+ {
+  "id": 311,
+  "m": 7,
+  "t": "宇宙奇妙生物 小铁君 剧场版",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/d1bc1506000a712fb6feea6cca4a219e512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-09-11"
+ },
+ {
+  "id": 312,
+  "m": 7,
+  "t": "吹响吧上低音号 最终乐章 后篇",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/1dbf327e2808ea1df6c29dcc887239e2512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-09-11",
+  "aliases": [
+   "吹响吧悠风号 最终乐章 后篇",
+   "吹响吧上低音号 最终乐章 后篇",
+   "吹响吧！上低音号 后篇",
+   "響け！ユーフォニアム 後編"
+  ]
+ },
+ {
+  "id": 313,
+  "m": 7,
+  "t": "名侦探光之美少女 剧场版 不可思议庭院与两人的秘密",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/52c2212493055ff5a829c8cbee5fcb2f512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-09-18"
+ },
+ {
+  "id": 314,
+  "m": 7,
+  "t": "我们是宇宙人",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/fc14eff8216e0718f938a64c03ce1868512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-09-25",
+  "aliases": [
+   "我们是外星人"
+  ]
+ },
+ {
+  "id": 315,
+  "m": 10,
+  "t": "致身处比任何地方 都更遥远的你",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/f1ce78696ed6f8648e6fa668f12d2435512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-10-09",
+  "aliases": [
+   "致遥不可及彼方的你"
+  ]
+ },
+ {
+  "id": 316,
+  "m": 10,
+  "t": "少女与战车 最终章#5",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/21dc341e2da5c80c37ceac58e1bfb221512995925.jpg",
+  "g": "OVA",
+  "kind": "OVA",
+  "date": "2026-10-09",
+  "aliases": [
+   "少女与战车 最终章 第5话"
+  ]
+ },
+ {
+  "id": 317,
+  "m": 10,
+  "t": "青春猪头少年 不会梦到亲爱好朋友",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/d841ecfec6ae538c3be75d234d2d30bb512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-10-16",
+  "aliases": [
+   "青春期笨蛋不做挚友的梦",
+   "青春ブタ野郎はディアフレンドの夢を見ない"
+  ]
+ },
+ {
+  "id": 318,
+  "m": 10,
+  "t": "BanG Dream! Ave Mujica prima aurora",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/fa6a69d6110c72134c7714c36ee2d3f5512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-10-16",
+  "aliases": [
+   "颂乐人偶",
+   "母鸡卡"
+  ]
+ },
+ {
+  "id": 319,
+  "m": 10,
+  "t": "来自深渊 新剧场版 #1 觉醒的神秘",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/8f3472b3e4a6a40368547ea57a7d2c0d512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-10-23",
+  "aliases": [
+   "来自深渊 觉醒的神秘",
+   "メイドインアビス"
+  ]
+ },
+ {
+  "id": 320,
+  "m": 10,
+  "t": "前桥魔女 总集篇剧场版 见习魔女的Emo回忆",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/ff66d6156a73d2e3158622e677002f50512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-10-23",
+  "aliases": [
+   "前桥魔女 剧场版"
+  ]
+ },
+ {
+  "id": 321,
+  "m": 10,
+  "t": "永远的大和号 REBEL3199 第7章",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/35ff52fdf28e538323147416d296d673512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-10-30",
+  "aliases": [
+   "永远的大和号 第七章 虹色的轮回",
+   "宇宙战舰大和号"
+  ]
+ },
+ {
+  "id": 322,
+  "m": 10,
+  "t": "GROTESQQQUE",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/2e6c2208cd184d8f72a806f394897f92512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-11-06",
+  "aliases": [
+   "グロテスク"
+  ]
+ },
+ {
+  "id": 323,
+  "m": 10,
+  "t": "乐园追放 心灵的共鸣",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/f3fea5a560fad42e354d13bd8268239b512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-11-13",
+  "aliases": [
+   "乐园追放 心之共鸣"
+  ]
+ },
+ {
+  "id": 324,
+  "m": 10,
+  "t": "装甲骑兵 灰色的魔女#1",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/bf0972aef1f4764e58244c85ea43cffe512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-11-20",
+  "aliases": [
+   "装甲骑兵波德姆兹 灰色的魔女"
+  ]
+ },
+ {
+  "id": 325,
+  "m": 10,
+  "t": "魔法使之夜",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/48453f6025cf5daa29afb2ce0f3a2de0512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-11-20",
+  "aliases": [
+   "魔法使いの夜",
+   "魔夜"
+  ]
+ },
+ {
+  "id": 326,
+  "m": 10,
+  "t": "偶像大师 SideM 剧场版 F@NTASTIC BATTLE FES ～Who goes first～",
+  "p": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/009/2026/09/Jrh8maL3P4xkHks8rYPQAzFWa9sDWA5o.jpeg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-11-20",
+  "aliases": [
+   "アイドルマスター SideM F@NTASTIC BATTLE FES",
+   "偶像大师 SideM F@NTASTIC BATTLE FES"
+  ],
+  "ticket": true
+ },
+ {
+  "id": 327,
+  "m": 10,
+  "t": "章鱼哔的原罪 总集篇剧场版",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/aadc7f7acae85d1088796a024f81cc12512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-11-27",
+  "aliases": [
+   "章鱼噼的原罪 谢谢，明天见",
+   "章鱼哔的原罪 谢谢，明天见",
+   "タコピーの原罪"
+  ]
+ },
+ {
+  "id": 328,
+  "m": 10,
+  "t": "药屋少女的呢喃 剧场版 亡妃的秘宝",
+  "p": "https://i0.hdslb.com/bfs/new_dyn/7a0f7e43e2187830e915d56b89546520512995925.jpg",
+  "g": "动画电影/Movie",
+  "kind": "剧场版",
+  "date": "2026-12-11",
+  "aliases": [
+   "药师少女的独语 亡妃的秘宝",
+   "药屋少女的呢喃 亡妃的秘宝",
+   "薬屋のひとりごと"
+  ]
  }
 ]

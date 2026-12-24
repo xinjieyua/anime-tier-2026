@@ -171,8 +171,21 @@ nav button.on,
   background: #23232b;
   border-color: #23232b;
 }
-sup {
-  color: #ff704d;
+nav button {
+  position: relative;
+  white-space: nowrap;
+}
+nav sup {
+  position: absolute;
+  top: -7px;
+  right: -2px;
+  min-width: 19px;
+  padding: 2px 4px;
+  color: #22232b;
+  background: #ffda53;
+  font-size: 11px;
+  line-height: 15px;
+  border-radius: 12px;
 }
 label {
   color: #78787d;
@@ -192,6 +205,70 @@ small {
   color: #827f7c;
   font-size: 14px;
   font-weight: 500;
+}
+.catalog-head,
+.formats,
+.release {
+  display: flex;
+  align-items: center;
+}
+.catalog-head {
+  justify-content: space-between;
+  margin: 25px 0 17px;
+  gap: 10px;
+}
+.catalog-head h3 {
+  margin: 0;
+}
+.formats {
+  gap: 6px;
+}
+.formats button {
+  min-height: 36px;
+  padding: 0 13px;
+  gap: 5px;
+  color: #58575d;
+  font-size: 14px;
+  border-radius: 9px;
+}
+.formats button[aria-pressed="true"] {
+  background: #ffda53;
+  color: #22232b;
+}
+.formats span {
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.release {
+  margin-top: 8px;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: 500;
+  color: #69666a;
+}
+.release b {
+  color: #952e18;
+  background: #ffe6da;
+  border-radius: 4px;
+  padding: 0 5px;
+}
+.release + strong {
+  margin-top: 5px;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+article .full-title,
+.alias {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.alias {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #9e401e;
 }
 .grid {
   display: grid;
@@ -532,6 +609,20 @@ th {
     align-items: stretch;
     flex-direction: column;
   }
+  .catalog-head {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 18px 0 14px;
+  }
+  .formats {
+    justify-content: space-between;
+    gap: 3px;
+  }
+  .formats button {
+    flex: 1 0 auto;
+    padding: 0 4px;
+    font-size: 13px;
+  }
   nav button {
     flex: 1;
     padding: 0;
@@ -596,6 +687,9 @@ th {
     height: 39px;
     font-size: 14px;
   }
+  nav {
+    gap: 4px;
+  }
   h3 {
     font-size: 18px;
     margin: 19px 0 12px;
@@ -635,5 +729,21 @@ th {
   }
   .egg small {
     width: 100%;
+  }
+}
+@media (max-width: 365px) {
+  nav button {
+    font-size: 12px;
+  }
+  .release {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .release b {
+    padding: 0 3px;
+  }
+  .formats button {
+    gap: 3px;
+    font-size: 12px;
   }
 }

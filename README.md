@@ -2,7 +2,7 @@
 
 [打开国内站](https://qihkmznfq6he.site.creght.cn/)
 
-一月、四月、七月、十月番单，按首播季度整理。点选或拖放排榜，完成后生成 JPEG 长图，可长按保存、下载或通过支持文件分享的浏览器分享。图片在浏览器内生成，底部二维码只指向国内站首页。旧版榜单链接仍可打开。首页分享只复制站点地址。
+按季度浏览番剧、剧场版和 OVA，也可以用番名、别名、类型搜索全年作品。点选或拖放排榜，完成后生成 JPEG 长图，可长按保存、下载或通过支持文件分享的浏览器分享。图片在浏览器内生成，底部二维码只指向国内站首页。旧版榜单链接仍可打开。首页分享只复制站点地址。
 
 长图布局由 `app/poster.ts` 生成。切换正式域名时，请使用 `qrcode` 的 `create(url, {errorCorrectionLevel: "Q"})` 重新生成 `app/homeQr.ts` 中的点阵，每行包含 `modules.size` 位。导出时会自动添加四个模块宽的白边。
 
@@ -17,7 +17,7 @@ creght table create --site_id=<项目ID>/<站点ID> --key=ballots --name=年度�
 creght env set ADMIN_KEY --dir work/china --type secret
 ```
 
-在隐藏提示中输入独立的长随机密钥，保存在本机安全位置。不要提交密钥或将其存放在上传目录中。后续更新前先同步远端，检查编辑器里是否有需要保留的改动。`prepare.mjs` 会用仓库源文件重新生成页面、样式、配置、番单、图标和函数。新增番剧时保持连续 ID，并同步修改 `cn/vote.ts` 中的条目数。
+在隐藏提示中输入独立的长随机密钥，保存在本机安全位置。不要提交密钥或将其存放在上传目录中。后续更新前先同步远端，检查编辑器里是否有需要保留的改动。`prepare.mjs` 会用仓库源文件重新生成页面、样式、配置、番单、图标和函数，并从番单自动计算评分接口的有效 ID 范围。
 
 ```sh
 creght pull --dir work/china
@@ -39,6 +39,14 @@ Sites 部署使用 .openai/hosting.json 的 D1 绑定 DB，自行部署需换成
 
 站长打开 /#admin，输入密钥查看每部番总数和五档分布。服务端只存随机浏览器标识的摘要和最后一份评分。清除浏览器数据或换设备会被当成新用户。未做实名去重或反刷，适合朋友间娱乐。五档均有至少一部同档同番才计为相似，排除自己。提交会扫描历史榜单，大规模开放前应增加限流和索引。
 
-## 资料
+## 收录范围和资料
 
-番表及远程封面索引参考 [一月](https://yuc.wiki/202601/)、[四月](https://yuc.wiki/202604/)、[七月](https://yuc.wiki/202607/)、[十月](https://yuc.wiki/202610/)。条目见 app/anime.json，维护时保留原 ID。封面由第三方提供，加载失败时显示番名。OP 按钮打开 B 站外链，未核对直链的作品使用番名搜索。仓库不含视频和音频。
+番剧与封面索引参考 Yuc 的[一月](https://yuc.wiki/202601/)、[四月](https://yuc.wiki/202604/)、[七月](https://yuc.wiki/202607/)和[十月](https://yuc.wiki/202610/)番表。剧场版与 OVA 参考 [Yuc 特别篇表](https://yuc.wiki/sp/)和[年度日本动画列表](https://zh.wikipedia.org/wiki/2026年日本動畫列表)，再按发行方资料补充。
+
+- 以日本正式上映日期归季。先行放映、宣传片、普通电视特番、园区专映和旧片重映不单独计票。同一部作品的影院版和网络配信只占一个条目。例如《[超时空辉夜姬](https://www.animatetimes.com/news/details.php?id=1783997824)》和《[缎带英雄](https://prtimes.jp/main/html/rd/p/000000150.000032680.html)》按院线上映的 2 月和 9 月归季。
+- 有正式影院档期的 OVA 按上映日归季，直接发行的 OVA 和漫画附赠 OAD 按发售日归季。本篇和独立新作分开评分，同一套光盘的多集特典合为一个条目。补充资料见[转生恶女的黑历史](https://www.hakusensha.co.jp/comicslist/78230/)、[百姓贵族](https://www.shinshokan.co.jp/book/b669147.html)、[异世界的安泰全看社畜](https://iseshachi.com/blu-ray/)和[和机器人相关的 OVA](https://hanisuka.deregula.com/disc/743/index.html)。
+- 另收录有正式院线公映的[少女与战车外传](https://gup-mottolovelove.jp/theater-4/)、[最强王图鉴](https://www.gakken.co.jp/ja/news/20249370289940374.html)、[おしり前マン](https://saigate.co.jp/oshirifront/)、[看家](https://www.cinemacafe.net/movies/37262/)和[偶像大师 SideM](https://idolmaster-official.jp/news/01_19798)。
+
+`app/anime.json` 中的 `id` 从 1 连续递增。新增作品时追加编号并保持已有编号不变，别名写在同一条目的 `aliases` 中。`m` 为季度首月（1、4、7、10），剧场版和 OVA 另有 `kind` 和 `date`（YYYY-MM-DD）。封面由第三方提供。封面没有开放跨域画布读取时，将 `ticket` 设为 true，分享图会用带日期的电影票样式展示该作，片名保留在下方。
+
+OP 按钮打开 B 站外链，未核对直链的作品使用番名搜索。仓库不含视频和音频。

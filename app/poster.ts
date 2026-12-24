@@ -1,6 +1,6 @@
 import { homeQr } from "./homeQr";
+import { releaseDate, type Show } from "./catalog";
 
-type Show = { t: string; p: string; m: number };
 type Row = { label: string; shows: Show[] };
 type Ctx = CanvasRenderingContext2D;
 type Box = { x: number; y: number; w: number; h: number };
@@ -196,6 +196,27 @@ function cover(ctx: Ctx, card: Card, img: HTMLImageElement | null) {
     const ratio = Math.max(w / img.naturalWidth, h / img.naturalHeight);
     const dw = img.naturalWidth * ratio, dh = img.naturalHeight * ratio;
     ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  } else if (show.date && show.kind) {
+    // A release ticket also works when canvas cannot read the publisher's cover.
+    ctx.textAlign = "center";
+    ctx.fillStyle = ink;
+    ctx.fillRect(x, y, w, h);
+    const accent = show.kind === "OVA" ? "#a3dfab" : "#ffda53";
+    ctx.fillStyle = accent;
+    ctx.fillRect(x, y + h * 0.14, w, h * 0.52);
+    for (let i = 0; i < 7; i++) {
+      const edge = x + w * (i + 0.2) / 7;
+      ctx.fillRect(edge, y + h * 0.04, w * 0.08, h * 0.06);
+      ctx.fillRect(edge, y + h * 0.9, w * 0.08, h * 0.06);
+    }
+    ctx.fillStyle = ink;
+    ctx.font = font(Math.floor(w * 0.13));
+    ctx.fillText("2026", x + w / 2, y + h * 0.29);
+    ctx.font = font(Math.floor(w * 0.24), 900);
+    ctx.fillText(show.kind, x + w / 2, y + h * 0.49);
+    ctx.font = font(Math.floor(w * 0.15));
+    ctx.fillStyle = "white";
+    ctx.fillText(releaseDate(show.date), x + w / 2, y + h * 0.78);
   } else {
     ctx.textAlign = "center";
     ctx.fillStyle = "#39374d";
@@ -256,10 +277,13 @@ export async function makePoster(rows: Row[], signal: AbortSignal, progress: (n:
       const card = plan.cards[next++];
       const src = card.show.p;
       const thumb = src.startsWith("https://i0.hdslb.com/") ? src + "@240w_336h_1c.webp" : src;
-      let image = Date.now() < deadline ? await loadCover(thumb, signal) : null;
-      if (!image && thumb !== src && Date.now() < deadline) image = await loadCover(src, signal);
+      let image = null;
+      if (!card.show.ticket) {
+        if (Date.now() < deadline) image = await loadCover(thumb, signal);
+        if (!image && thumb !== src && Date.now() < deadline) image = await loadCover(src, signal);
+        if (!image) missing++;
+      }
       if (signal.aborted) return;
-      if (!image) missing++;
       cover(ctx!, card, image);
       progress(++done);
     }

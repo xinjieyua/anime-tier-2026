@@ -1,6 +1,41 @@
 import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import { main } from "./vote.ts";
+import anime from "../app/anime.json" with { type: "json" };
+import { findShows, indexCatalog, releaseDate } from "../app/catalog.ts";
+
+const index = indexCatalog(anime);
+assert.ok(anime.every((show, i) => show.id === i + 1));
+const added = anime.filter(a => a.kind);
+assert.equal(new Set(added.map(a => a.t)).size, added.length);
+for (const a of added) {
+  assert.ok(["剧场版", "OVA"].includes(a.kind));
+  assert.doesNotMatch(a.t, /先行|预映/);
+  assert.ok(a.date.startsWith("2026-"));
+  const date = new Date(a.date);
+  assert.equal(date.toISOString().slice(0, 10), a.date);
+  assert.equal(a.m, 1 + Math.floor(date.getUTCMonth() / 3) * 3);
+  assert.equal(releaseDate(a.date), (date.getUTCMonth() + 1) + "月" + date.getUTCDate() + "日");
+}
+for (const m of [1, 4, 7, 10]) {
+  const shows = findShows(index, "", m);
+  assert.ok(shows.every(({ a }) => a.m === m));
+  assert.ok(shows.some(r => r.format === "剧场版"));
+  assert.ok(shows.some(r => r.format === "OVA"));
+  const dates = shows.filter(r => r.a.date).map(r => r.a.date);
+  assert.deepEqual(dates, [...dates].sort());
+}
+const ids = query => findShows(index, query, 1).map(r => r.a.id);
+assert.deepEqual(ids("被流放的开挂魔术师讴歌随心所欲第二人生"), [258]);
+assert.deepEqual(ids("被流放的超能附魔师"), [258]);
+assert.deepEqual(ids("チート付与魔術師"), [258]);
+assert.deepEqual(ids("开挂魔术师  第二人生"), [258]);
+assert.equal(findShows(index, "cloudy beach", 1)[0].a.date, "2026-07-10");
+assert.equal(ids("４４：CLOUDY BEACH").length, 1);
+assert.equal(ids("社畜 OVA").length, 1);
+assert.ok(!ids("社畜 OVA").includes(51));
+assert.equal(findShows(index, "", 1, { 258: 0, 266: -1 }).length, 2);
+console.log("PASS: stable IDs, release dates and quarters, aliases, formats, selections");
 
 const records = [];
 const db = {
@@ -30,7 +65,7 @@ const stats = () => request({}, "Bearer " + process.env.ADMIN_KEY);
 assert.deepEqual(await stats(), []);
 await request({}, "Bearer bad", "POST", 403);
 await request({}, null, "GET", 405);
-for (const ratings of [{}, [], { 1: -1 }, { 266: 0 }, { 1: "2" }, { "01": 2 }]) {
+for (const ratings of [{}, [], { 1: -1 }, { [anime.length + 1]: 0 }, { 1: "2" }, { "01": 2 }]) {
   await request({ voter: a, ratings }, null, "POST", 400);
 }
 assert.deepEqual(await vote(a, board), { matches: 0 });
@@ -45,4 +80,10 @@ for (let i = 0; i < 510; i++) db.insert("ballots", {voter: randomUUID(), ratings
 db.insert("ballots", { ...records[1], ratings: JSON.stringify(board) });
 assert.deepEqual(await vote(a, board), { matches: 510 });
 assert.equal((await stats()).find(r => r.id === "2").n, 511);
+const mixed = { 258: 0, 44: 1, 266: 2, [added.find(a => a.kind === "OVA").id]: 3, [anime.length]: 4 };
+assert.deepEqual(await vote(a, mixed), { matches: 0 });
+assert.deepEqual(await vote(b, mixed), { matches: 1 });
+assert.equal((await stats()).find(r => r.id === String(anime.length) && r.tier === 4).n, 2);
+await vote(a, Object.fromEntries(anime.map(a => [a.id, 1])));
+assert.equal(new Set((await stats()).map(r => r.id)).size, anime.length);
 console.log("PASS: private stats, validation, changes, five-tier matches, paging, duplicate suppression");
