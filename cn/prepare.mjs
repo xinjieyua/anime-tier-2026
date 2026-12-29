@@ -22,7 +22,7 @@ assert.ok(!vote.includes("anime.") && vote.includes("function annualTop("));
 const page = path => read(path)
   .replace('"use client";', "")
   .replace(/from "\.\.?\/anime.json"/, 'from "../lib/anime"')
-  .replace(/from "\.\.?\/(catalog|common)"/g, 'from "../lib/$1"')
+  .replace(/from "\.\.?\/(catalog|common|SongBoard)"/g, 'from "../lib/$1"')
   .replace('from "./poster"', 'from "../lib/poster"')
   .replace('"/api/vote"', '"/func/vote"');
 for (const [name, path] of [["Index", "app/page.tsx"], ["Top20", "app/top20/page.tsx"]]) {

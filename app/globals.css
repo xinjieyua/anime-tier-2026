@@ -1038,11 +1038,30 @@ th {
   border: 1px dashed #ccc7b9;
   padding: 14px 18px;
 }
-.candidates { scroll-margin: 12px; }
+.rank-tabs {
+  display: flex;
+  width: min(100%, 520px);
+  padding: 5px;
+  border-radius: 28px;
+  background: #eae8e1;
+  margin: 0 0 24px;
+  gap: 3px;
+}
+.rank-tabs button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0 4px;
+}
+.rank-tabs button[aria-pressed="true"] { background: #23232b; color: white; }
+.rank-tabs button:nth-child(2)[aria-pressed="true"] { background: #ff926d; color: #22232b; }
+.rank-tabs button:nth-child(3)[aria-pressed="true"] { background: #67d6c4; color: #22232b; }
+.song-vote-link { margin: 24px 0; text-align: center; }
+.candidates .ranking-head a { font-size: 14px; color: var(--tone); }
+.candidates .ranking-head small { white-space: nowrap; }
+.candidates .song-grid { margin-top: 16px; }
 .candidates label { background: #fffefb; }
 .candidates input { flex: 1; min-width: 0; }
-.candidates nav { margin: 14px 0 20px; }
-.candidates nav button { flex: 1; padding: 0; height: 38px; }
 .song-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .song { position: relative; }
 .song > button {

@@ -44,7 +44,9 @@ Sites 部署使用 .openai/hosting.json 的 D1 绑定 DB，自行部署需换成
 
 ## 统计和隐私
 
-OP、ED 分别按全年票数取前十。每个浏览器每榜选 1 至 10 首，每首一票，同票按曲目编号排列。修改后重新提交只会更新当前榜。全部取消后点「确认撤票」可撤回当前榜的票。站点按浏览器本地随机标识去重，换设备或清除浏览器数据后无法认领旧票。
+首页按季度选番，点「开始排榜」后可在「动画排榜」「OP TOP 10」「ED TOP 10」之间切换。候选曲只来自已选动画，待排区的作品也算。同一部作品可以有多首候选曲。返回选番后，增删作品会更新候选范围，已提交的票要在对应榜单确认更新或撤回才会改变。
+
+公开榜单 /op 和 /ed 分别按全年票数取前十。每个浏览器每榜选 1 至 10 首，每首一票，同票按曲目编号排列。修改后重新提交只会更新当前榜。全部取消后点「确认撤票」可撤回当前榜的票。站点按浏览器本地随机标识去重，换设备或清除浏览器数据后无法认领旧票。
 
 歌曲目录见 `app/songs.json`。曲目编号使用 `op` 或 `ed` 前缀和固定序号，关联的 `show` 为原番单编号。新增曲目需保留旧编号并运行 `node cn/song-check.mjs`。浏览器分别保存两份草稿和投票标识，国内站 `/func/songs` 由 `cn/songs.ts` 处理，分别读写 `opvotes`、`edvotes`。公开返回值仅包含当前榜上榜曲目的编号和票数。旧版 D1 对应迁移为 `drizzle/0001_song_ballots.sql`。
 
@@ -54,7 +56,7 @@ OP、ED 分别按全年票数取前十。每个浏览器每榜选 1 至 10 首�
 
 ## 收录范围和资料
 
-歌曲名、署名和 OP / ED 分类参考オトアトラス的 [冬](https://oto-atlas.com/ja/anime/seasons/2026-winter/)、[春](https://oto-atlas.com/ja/anime/seasons/2026-spring/)、[夏](https://oto-atlas.com/ja/anime/seasons/2026-summer/)、[秋](https://oto-atlas.com/ja/anime/seasons/2026-autumn/)曲目表，[アニしま](https://anime-song-info.com/)及作品官网，包括 [BEASTARS](https://bst-animation.com/)、[JOJO](https://jojo-portal.com/news/anime/642/)、[愚者之夜](https://www.foolnight.com/)等。范围以本站收录作品为基础，暂不纳入未明确区分 OP / ED 的主题曲。选歌页按动画所属季度筛选，B 站按钮打开对应的搜索页。
+歌曲名、署名和 OP / ED 分类参考オトアトラス的 [冬](https://oto-atlas.com/ja/anime/seasons/2026-winter/)、[春](https://oto-atlas.com/ja/anime/seasons/2026-spring/)、[夏](https://oto-atlas.com/ja/anime/seasons/2026-summer/)、[秋](https://oto-atlas.com/ja/anime/seasons/2026-autumn/)曲目表，[アニしま](https://anime-song-info.com/)及作品官网，包括 [BEASTARS](https://bst-animation.com/)、[JOJO](https://jojo-portal.com/news/anime/642/)、[愚者之夜](https://www.foolnight.com/)等。范围以本站收录作品为基础，暂不纳入未明确区分 OP / ED 的主题曲。选歌时可以用 B 站按钮打开对应的搜索页。
 
 番剧与封面索引参考 Yuc 的[一月](https://yuc.wiki/202601/)、[四月](https://yuc.wiki/202604/)、[七月](https://yuc.wiki/202607/)和[十月](https://yuc.wiki/202610/)番表。剧场版与 OVA 参考 [Yuc 特别篇表](https://yuc.wiki/sp/)和[年度日本动画列表](https://zh.wikipedia.org/wiki/2026年日本動畫列表)，再按发行方资料补充。
 

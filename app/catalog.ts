@@ -12,6 +12,13 @@ export type Show = {
 
 export const formats = ["全部", "番剧", "剧场版", "OVA"];
 
+export function songsForSelection<T extends { id: string; show: { id: number } }>(
+  catalog: T[], kind: "op" | "ed", selected: { id: number }[],
+) {
+  const shows = new Set(selected.map(a => a.id));
+  return catalog.filter(song => song.id.startsWith(kind) && shows.has(song.show.id));
+}
+
 export function releaseDate(date: string) {
   const [, month, day] = date.split("-");
   return Number(month) + "月" + Number(day) + "日";

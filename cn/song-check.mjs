@@ -7,6 +7,20 @@ import { main } from "./songs.ts";
 import { songTop } from "../app/api/songs/core.ts";
 import songs from "../app/songs.json" with { type: "json" };
 import shows from "../app/anime.json" with { type: "json" };
+import { songsForSelection } from "../app/catalog.ts";
+
+const catalog = songs.map(song => ({ ...song, show: shows[song.show - 1] }));
+const selected = shows.filter(show => [11, 172].includes(show.id));
+for (const kind of ["op", "ed"]) {
+  const candidates = songsForSelection(catalog, kind, selected);
+  assert.deepEqual(candidates.map(song => song.id),
+    songs.filter(song => [11, 172].includes(song.show) && song.id.startsWith(kind)).map(song => song.id));
+  assert.ok(candidates.filter(song => song.show.id === 172).length > 1);
+  assert.equal(songsForSelection(catalog, kind, [selected[0]]).length, 1);
+  assert.deepEqual(songsForSelection(catalog, kind, []), []);
+  assert.deepEqual(songsForSelection(catalog, kind, [shows[0]]), []);
+}
+console.log("PASS: only selected titles, multiple songs, deselected titles and missing tracks");
 
 const keys = new Set();
 for (const s of songs) {

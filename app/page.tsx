@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import anime from "./anime.json";
 import { findShows, formats, indexCatalog, releaseDate, type Show } from "./catalog";
-import { Brand, browserId, Cover, SongLinks } from "./common";
+import { Brand, browserId, Cover } from "./common";
+import { SongBallot } from "./SongBoard";
 import { makePoster } from "./poster";
 import {
   ArrowRight,
@@ -236,6 +237,7 @@ function Admin() {
 }
 export default function Home() {
   const [showPoster, setShowPoster] = useState(false);
+  const [tab, switchTab] = useState<"anime" | "op" | "ed">("anime");
   const [mode, go] = useState("pick"),
     [m, month] = useState(1),
     [query, search] = useState(""),
@@ -264,7 +266,12 @@ export default function Home() {
       }
     }
     try {
-      set(JSON.parse(localStorage.getItem("tier26") || "{}"));
+      const stored = JSON.parse(localStorage.getItem("tier26") || "{}");
+      set(stored);
+      if (hash === "op" || hash === "ed") {
+        switchTab(hash);
+        if (list.some(a => a.id in stored)) go("rank");
+      }
     } catch {}
     init(true);
   }, []);
@@ -315,14 +322,16 @@ export default function Home() {
       wait(false);
     }
   }
-  const finished = mode === "done" || mode === "shared";
+  const personal = mode === "rank" || mode === "done";
+  const music = personal && tab !== "anime";
+  const finished = (mode === "done" && !music) || mode === "shared";
   async function share() {
     say("");
     if (finished) {
       setShowPoster(true);
       return;
     }
-    const url = location.origin + "/";
+    const url = location.origin + (music ? "/" + tab : "/");
     try {
       await navigator.clipboard.writeText(url);
       say("已复制网站链接");
@@ -355,7 +364,7 @@ export default function Home() {
           </a>
           <button className="share" onClick={share}>
             <Share2 size={16} />
-            {finished ? "分享长图" : "分享网站"}
+            {music ? "分享" + tab.toUpperCase() + "榜" : finished ? "分享长图" : "分享网站"}
           </button>
         </div>
       </header>
@@ -425,7 +434,6 @@ export default function Home() {
                 <path d="M12 81l14 4m-10 17 11-5M211 26l14-10" />
               </svg>
             </section>
-            <SongLinks />
             <section className="tools">
               <nav aria-label="按上映季度选番">
                 {months.map((n, i) => (
@@ -565,6 +573,21 @@ export default function Home() {
           </>
         ) : (
           <>
+            {personal && (
+              <nav className="rank-tabs" aria-label="选择排榜类型">
+                {(["anime", "op", "ed"] as const).map(key => (
+                  <button key={key} aria-pressed={tab === key} disabled={busy}
+                    onClick={() => { switchTab(key); pick(0); say(""); }}>
+                    {key === "anime" ? "动画排榜" : key.toUpperCase() + " TOP 10"}
+                  </button>
+                ))}
+              </nav>
+            )}
+            {personal && tab !== "anime" ? (
+              <SongBallot key={tab} kind={tab} selected={selected} back={() => step("pick")}
+                busy={busy} wait={wait} say={say} />
+            ) : (
+            <>
             <h2>{mode === "shared" ? "TA 的" : "我的"} 2026 年度动画榜</h2>
             {mode === "rank" && (
               <p>点一部动画，再点想放入的档位。电脑也可以拖动。</p>
@@ -675,6 +698,8 @@ export default function Home() {
                   </button>
                 ))}
               </div>
+            )}
+            </>
             )}
           </>
         )}
