@@ -4,6 +4,8 @@
 
 [查看 2026 年度夯榜 TOP 20](https://qihkmznfq6he.site.creght.cn/top20)
 
+[最佳片头曲 OP TOP 10](https://qihkmznfq6he.site.creght.cn/op) · [最佳片尾曲 ED TOP 10](https://qihkmznfq6he.site.creght.cn/ed)
+
 按季度浏览番剧、剧场版和 OVA，也可以用番名、别名、类型搜索全年作品。点选或拖放排榜，完成后生成 JPEG 长图，可长按保存、下载或通过支持文件分享的浏览器分享。图片在浏览器内生成，底部二维码只指向国内站首页。旧版榜单链接仍可打开。首页分享只复制站点地址。
 
 长图布局由 `app/poster.ts` 生成。切换正式域名时，请使用 `qrcode` 的 `create(url, {errorCorrectionLevel: "Q"})` 重新生成 `app/homeQr.ts` 中的点阵，每行包含 `modules.size` 位。导出时会自动添加四个模块宽的白边。
@@ -16,6 +18,8 @@
 
 ```sh
 creght table create --site_id=<项目ID>/<站点ID> --key=ballots --name=年度动画评分 --schema=cn/ballots.json
+creght table create --site_id=<项目ID>/<站点ID> --key=opvotes --name=年度片头曲投票 --schema=cn/song-table.json
+creght table create --site_id=<项目ID>/<站点ID> --key=edvotes --name=年度片尾曲投票 --schema=cn/song-table.json
 creght env set ADMIN_KEY --dir work/china --type secret
 ```
 
@@ -24,6 +28,7 @@ creght env set ADMIN_KEY --dir work/china --type secret
 ```sh
 creght pull --dir work/china
 node cn/check.mjs
+node cn/song-check.mjs
 node cn/prepare.mjs
 creght diff --dir work/china
 creght push --dir work/china
@@ -39,11 +44,17 @@ Sites 部署使用 .openai/hosting.json 的 D1 绑定 DB，自行部署需换成
 
 ## 统计和隐私
 
+OP、ED 分别按全年票数取前十。每个浏览器每榜选 1 至 10 首，每首一票，同票按曲目编号排列。修改后重新提交只会更新当前榜。全部取消后点「确认撤票」可撤回当前榜的票。站点按浏览器本地随机标识去重，换设备或清除浏览器数据后无法认领旧票。
+
+歌曲目录见 `app/songs.json`。曲目编号使用 `op` 或 `ed` 前缀和固定序号，关联的 `show` 为原番单编号。新增曲目需保留旧编号并运行 `node cn/song-check.mjs`。浏览器分别保存两份草稿和投票标识，国内站 `/func/songs` 由 `cn/songs.ts` 处理，分别读写 `opvotes`、`edvotes`。公开返回值仅包含当前榜上榜曲目的编号和票数。旧版 D1 对应迁移为 `drizzle/0001_song_ballots.sql`。
+
 首页的 1月、4月、7月、10月分别代表四个季度。公开的 `/top20` 按全年「夯」票数统一排名，番剧、剧场版和 OVA 一起参榜。只展示拿到夯票的前 20 部，票数相同的按原番单编号升序排列。打开或刷新夯榜时，页面向评分接口发送 `{"action":"top20"}`，服务端只返回上榜编号和夯票数，读取操作不改动评分。
 
 站长打开 /#admin，输入密钥查看每部番总数和五档分布。服务端只存随机浏览器标识的摘要和最后一份评分。清除浏览器数据或换设备会被当成新用户。未做实名去重或反刷，适合朋友间娱乐。五档均有至少一部同档同番才计为相似，排除自己。提交会扫描历史榜单，大规模开放前应增加限流和索引。
 
 ## 收录范围和资料
+
+歌曲名、署名和 OP / ED 分类参考オトアトラス的 [冬](https://oto-atlas.com/ja/anime/seasons/2026-winter/)、[春](https://oto-atlas.com/ja/anime/seasons/2026-spring/)、[夏](https://oto-atlas.com/ja/anime/seasons/2026-summer/)、[秋](https://oto-atlas.com/ja/anime/seasons/2026-autumn/)曲目表，[アニしま](https://anime-song-info.com/)及作品官网，包括 [BEASTARS](https://bst-animation.com/)、[JOJO](https://jojo-portal.com/news/anime/642/)、[愚者之夜](https://www.foolnight.com/)等。范围以本站收录作品为基础，暂不纳入未明确区分 OP / ED 的主题曲。选歌页按动画所属季度筛选，B 站按钮打开对应的搜索页。
 
 番剧与封面索引参考 Yuc 的[一月](https://yuc.wiki/202601/)、[四月](https://yuc.wiki/202604/)、[七月](https://yuc.wiki/202607/)和[十月](https://yuc.wiki/202610/)番表。剧场版与 OVA 参考 [Yuc 特别篇表](https://yuc.wiki/sp/)和[年度日本动画列表](https://zh.wikipedia.org/wiki/2026年日本動畫列表)，再按发行方资料补充。
 

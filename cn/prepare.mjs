@@ -38,6 +38,26 @@ put("lib/homeQr.ts", read("app/homeQr.ts"));
 put("index.css", read("app/globals.css") + "\n" + read("cn/footer.css"));
 put("public/favicon.svg", read("public/favicon.svg"));
 put("backend/func/vote.ts", vote);
+const songs = JSON.parse(read("app/songs.json"));
+const ids = songs.map(song => song.id);
+assert.equal(new Set(ids).size, ids.length);
+assert.ok(songs.every(song => /^(op|ed)\d+$/.test(song.id) && data[song.show - 1]));
+const core = read("app/api/songs/core.ts")
+  .replace('import songs from "../../songs.json" with { type: "json" };', "")
+  .replace('songs.map(song => song.id)', JSON.stringify(ids))
+  .replaceAll('export ', '');
+const songFunc = read("cn/songs.ts")
+  .replace('import { songTop, songVoter, validSongRequest } from "../app/api/songs/core.ts";', core);
+assert.ok(songFunc.includes('function songTop(') && !songFunc.includes('songs.json'));
+put("backend/func/songs.ts", songFunc);
+put("lib/songs.ts", "export default " + JSON.stringify(songs) + ";\n");
+put("lib/SongBoard.tsx", read("app/SongBoard.tsx").replace('"use client";', "")
+  .replace('from "./anime.json"', 'from "./anime"').replace('from "./songs.json"', 'from "./songs"')
+  .replace('"/api/songs"', '"/func/songs"'));
+for (const name of ["Op", "Ed"]) {
+  put("pages/" + name + ".tsx", read("app/" + name.toLowerCase() + "/page.tsx")
+    .replace('from "../SongBoard"', 'from "../lib/SongBoard"'));
+}
 put("talizen.config.ts", `export default {
   metadata: {
     title: "番top20 · 2026 年度动画从夯到拉",

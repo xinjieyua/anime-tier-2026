@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, RefreshCw, Share2, Star, Trophy } from "lucide-react";
 import anime from "../anime.json";
 import { releaseDate, type Show } from "../catalog";
-import { Brand, Cover } from "../common";
+import { Brand, Cover, SongLinks } from "../common";
 
 type Entry = { id: number; n: number };
 const titles: Show[] = anime;
@@ -107,6 +107,7 @@ export default function Top20() {
           </div>
           <Cup />
         </section>
+        <SongLinks />
         <div className="ranking-head">
           <h3 aria-live="polite">全年排名 <small>{entries && entries.length + " 部上榜"}</small></h3>
           <button disabled={busy} onClick={() => refresh(n => n + 1)}>

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import anime from "./anime.json";
 import { findShows, formats, indexCatalog, releaseDate, type Show } from "./catalog";
-import { Brand, Cover } from "./common";
+import { Brand, browserId, Cover, SongLinks } from "./common";
 import { makePoster } from "./poster";
 import {
   ArrowRight,
@@ -33,15 +33,7 @@ const ops: Record<number, string> = {
 type Board = Record<number, number>;
 const voteUrl = "/api/vote";
 
-// Some in-app browsers still only expose getRandomValues.
-function browserId() {
-  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  bytes[6] = (bytes[6] & 15) | 64;
-  bytes[8] = (bytes[8] & 63) | 128;
-  const hex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
-  return [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join("-");
-}
+
 const highlights = [
   11, 6, 10, 12, 16, 29, 25, 21, 79, 109, 67, 78, 140, 172, 171, 212,
 ];
@@ -433,6 +425,7 @@ export default function Home() {
                 <path d="M12 81l14 4m-10 17 11-5M211 26l14-10" />
               </svg>
             </section>
+            <SongLinks />
             <section className="tools">
               <nav aria-label="按上映季度选番">
                 {months.map((n, i) => (

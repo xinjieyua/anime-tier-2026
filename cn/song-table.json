@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "properties": {
+    "voter": { "type": "string" },
+    "picks": { "type": "string" }
+  },
+  "required": ["voter", "picks"]
+}

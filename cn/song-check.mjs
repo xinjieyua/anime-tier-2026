@@ -1,0 +1,83 @@
+
+import { randomUUID } from "node:crypto";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { main } from "./songs.ts";
+import { songTop } from "../app/api/songs/core.ts";
+import songs from "../app/songs.json" with { type: "json" };
+import shows from "../app/anime.json" with { type: "json" };
+
+const keys = new Set();
+for (const s of songs) {
+  const k = (s.title + "|" + s.artist).normalize("NFKC").toLowerCase().replace(/\s/g, "");
+  assert.ok(!keys.has(k), s.title);
+  keys.add(k);
+  assert.ok(shows[s.show - 1]?.id === s.show && s.title && s.artist);
+}
+assert.equal(new Set(songs.map(s => s.id)).size, songs.length);
+const tables = { opvotes: [], edvotes: [] };
+const db = {
+  query(table, { where, limit, offset = 0 }) {
+    const rows = tables[table].filter(r => !where || where.voter === r.voter);
+    return { list: rows.slice(offset, offset + Math.min(limit, 2)), total: rows.length };
+  },
+  insert(table, row) { tables[table].push({ ...row, id: randomUUID() }); },
+  update(table, key, row) { Object.assign(tables[table].find(r => r.id === key), row); },
+};
+async function call(input, status = 200, method = "POST") {
+  const res = await main(input, { db, request: { method } });
+  assert.equal(res.status, status);
+  assert.match(res.headers.get("Cache-Control"), /no-store/);
+  return res.json();
+}
+const voter = randomUUID();
+const chart = kind => call({ kind, action: "chart" });
+const save = (kind, picks, who = voter, status = 200) =>
+  call({ kind, action: "save", picks, voter: who }, status);
+const op = songs.filter(s => s.id.startsWith("op")).map(s => s.id);
+const ed = songs.filter(s => s.id.startsWith("ed")).map(s => s.id);
+await call(null, 400);
+await call({ kind: "op", action: "chart" }, 405, "GET");
+await call({ kind: "ballots", action: "chart" }, 400);
+for (const picks of [null, {}, [op[0], op[0]], ["op999999"], [ed[0]], op.slice(0,11)]) {
+  await save("op", picks, voter, 400);
+}
+await save("ed", [op[0]], voter, 400);
+await save("op", [op[0]], "bad voter", 400);
+assert.deepEqual(await chart("op"), []);
+assert.deepEqual(await chart("ed"), []);
+await save("op", [op[0]]);
+await save("op", [op[0]]);
+await save("ed", [ed[0]]);
+assert.notEqual(tables.opvotes[0].voter, tables.edvotes[0].voter);
+assert.equal(tables.opvotes.length, 1);
+assert.deepEqual(await chart("op"), [{ id: op[0], n: 1 }]);
+await save("op", [op[1]]);
+assert.deepEqual(await chart("op"), [{ id: op[1], n: 1 }]);
+await save("op", []);
+assert.deepEqual(await chart("op"), []);
+assert.deepEqual(await chart("ed"), [{ id: ed[0], n: 1 }]);
+for (const [kind, ids] of [["op", op], ["ed", ed]]) {
+  await save(kind, ids.slice(0,10));
+  await save(kind, ids.slice(5,15), randomUUID());
+  await save(kind, [ids[12]], randomUUID());
+  const rows = tables[kind + "votes"];
+  rows.push({ ...rows[0], id: randomUUID() });
+  assert.deepEqual(await chart(kind), [
+    ...[...ids.slice(5,10),ids[12]].map(id => ({ id, n: 2 })),
+    ...ids.slice(0,4).map(id => ({ id, n: 1 })),
+  ]);
+}
+const sql = new DatabaseSync(":memory:");
+sql.exec(readFileSync("drizzle/0001_song_ballots.sql","utf8"));
+for (const [table, rows] of Object.entries(tables)) {
+  for (const { voter, picks } of rows) {
+    sql.prepare("INSERT OR REPLACE INTO " + table + " VALUES (?,?)").run(voter, picks);
+  }
+  const counts = sql.prepare("SELECT j.value id, count(*) n FROM " + table +
+    " v, json_each(v.picks) j GROUP BY j.value").all();
+  const kind = table.slice(0,2);
+  assert.deepEqual(songTop(kind, new Map(counts.map(r => [r.id,r.n]))), await chart(kind));
+}
+console.log("PASS: OP / ED isolation, mixed IDs rejected, edits and withdrawals, stable top 10, paging and SQLite");
