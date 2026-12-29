@@ -13,9 +13,9 @@ export async function main(input: unknown, ctx: TalizenFuncContext) {
   if (!validSongRequest(input)) return reply(null, 400);
   const table = input.kind === "op" ? "opvotes" : "edvotes";
   const order_by = "sort asc, id asc";
-  if (input.action === "save") {
+  if (input.action !== "chart") {
     const voter = await songVoter(input.kind, input.voter);
-    const picks = JSON.stringify(input.picks);
+    const picks = JSON.stringify(input.action === "rank" ? input.tiers : input.picks);
     const existing = ctx.db.query(table, { where: { voter }, order_by, limit: 1 }).list[0];
     if (!existing && picks !== "[]") ctx.db.insert(table, { voter, picks });
     else if (existing && existing.picks !== picks) ctx.db.update(table, existing.id, { picks });
@@ -27,7 +27,9 @@ export async function main(input: unknown, ctx: TalizenFuncContext) {
     for (const row of page.list as { voter: string; picks: string }[]) {
       if (seen.has(row.voter)) continue;
       seen.add(row.voter);
-      for (const id of JSON.parse(row.picks)) counts.set(id, (counts.get(id) || 0) + 1);
+      const votes = JSON.parse(row.picks);
+      const best = Array.isArray(votes) ? votes : Object.keys(votes).filter(id => votes[id] === 0);
+      for (const id of best) counts.set(id, (counts.get(id) || 0) + 1);
     }
     offset += page.list.length;
     if (!page.list.length || offset >= page.total) break;

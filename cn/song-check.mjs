@@ -83,14 +83,27 @@ for (const [kind, ids] of [["op", op], ["ed", ed]]) {
     ...ids.slice(0,4).map(id => ({ id, n: 1 })),
   ]);
 }
+const rank = (kind, tiers, status = 200) => call({ action: "rank", kind, voter, tiers }, status);
+for (const bad of [[], null, { [ed[1]]: 0 }, { [op[0]]: -1 }, { [op[0]]: 5 }, { [op[0]]: 1.5 }]) await rank("op", bad, 400);
+const other = await chart("ed");
+const grades = Object.fromEntries(op.slice(0, 30).map((id, i) => [id, i % 5]));
+await rank("op", grades);
+assert.deepEqual(JSON.parse(tables.opvotes[0].picks), grades);
+assert.deepEqual(await chart("ed"), other);
+const before = await chart("op");
+assert.deepEqual(await rank("op", grades), before);
+await rank("op", { [op[0]]: 4 });
+assert.ok(!(await chart("op")).some(row => row.id === op[0]));
+await rank("op", grades);
+console.log("PASS: five tiers, only top tier counts, unlimited candidates, updates and isolation");
 const sql = new DatabaseSync(":memory:");
 sql.exec(readFileSync("drizzle/0001_song_ballots.sql","utf8"));
 for (const [table, rows] of Object.entries(tables)) {
   for (const { voter, picks } of rows) {
-    sql.prepare("INSERT OR REPLACE INTO " + table + " VALUES (?,?)").run(voter, picks);
+    sql.prepare("INSERT OR IGNORE INTO " + table + " VALUES (?,?)").run(voter, picks);
   }
-  const counts = sql.prepare("SELECT j.value id, count(*) n FROM " + table +
-    " v, json_each(v.picks) j GROUP BY j.value").all();
+  const counts = sql.prepare("SELECT CASE WHEN j.type = 'text' THEN j.value ELSE j.key END id, count(*) n FROM " + table +
+    " v, json_each(v.picks) j WHERE j.type = 'text' OR j.value = 0 GROUP BY 1").all();
   const kind = table.slice(0,2);
   assert.deepEqual(songTop(kind, new Map(counts.map(r => [r.id,r.n]))), await chart(kind));
 }
