@@ -28,8 +28,8 @@ export async function main(input: unknown, ctx: TalizenFuncContext) {
       if (seen.has(row.voter)) continue;
       seen.add(row.voter);
       const votes = JSON.parse(row.picks);
-      const best = Array.isArray(votes) ? votes : Object.keys(votes).filter(id => votes[id] === 0);
-      for (const id of best) counts.set(id, (counts.get(id) || 0) + 1);
+      const best: string[] = Array.isArray(votes) ? votes : Object.keys(votes).filter(id => votes[id] === 0);
+      for (const id of new Set(best.map(id => id === "ed264" ? "ed263" : id))) counts.set(id, (counts.get(id) || 0) + 1);
     }
     offset += page.list.length;
     if (!page.list.length || offset >= page.total) break;

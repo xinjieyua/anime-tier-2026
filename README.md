@@ -56,7 +56,7 @@ Sites 部署使用 .openai/hosting.json 的 D1 绑定 DB，自行部署需换成
 
 ## 收录范围和资料
 
-歌曲名、署名和 OP / ED 分类参考オトアトラス的 [冬](https://oto-atlas.com/ja/anime/seasons/2026-winter/)、[春](https://oto-atlas.com/ja/anime/seasons/2026-spring/)、[夏](https://oto-atlas.com/ja/anime/seasons/2026-summer/)、[秋](https://oto-atlas.com/ja/anime/seasons/2026-autumn/)曲目表，[アニしま](https://anime-song-info.com/)及作品官网，包括 [BEASTARS](https://bst-animation.com/)、[JOJO](https://jojo-portal.com/news/anime/642/)、[愚者之夜](https://www.foolnight.com/)等。范围以本站收录作品为基础，暂不纳入未明确区分 OP / ED 的主题曲。歌曲卡片的 ▶ 打开回听小窗，首次选择本机音频或视频，文件按曲目编号保存在浏览器 IndexedDB 中，可移除或更换，不上传。
+歌曲名、署名和 OP / ED 分类参考オトアトラス的 [冬](https://oto-atlas.com/ja/anime/seasons/2026-winter/)、[春](https://oto-atlas.com/ja/anime/seasons/2026-spring/)、[夏](https://oto-atlas.com/ja/anime/seasons/2026-summer/)、[秋](https://oto-atlas.com/ja/anime/seasons/2026-autumn/)曲目表，[アニしま](https://anime-song-info.com/)及作品官网，包括 [BEASTARS](https://bst-animation.com/)、[JOJO](https://jojo-portal.com/news/anime/642/)、[愚者之夜](https://www.foolnight.com/)等。范围以本站收录作品为基础，暂不纳入未明确区分 OP / ED 的主题曲。歌曲卡片的 ▶ 直达 B 站对应的投稿和分 P。桌面浏览器优先单独开窗，手机端使用系统的外链打开方式。未核实直链时保留排榜功能，省略跳转按钮。
 
 番剧与封面索引参考 Yuc 的[一月](https://yuc.wiki/202601/)、[四月](https://yuc.wiki/202604/)、[七月](https://yuc.wiki/202607/)和[十月](https://yuc.wiki/202610/)番表。剧场版与 OVA 参考 [Yuc 特别篇表](https://yuc.wiki/sp/)和[年度日本动画列表](https://zh.wikipedia.org/wiki/2026年日本動畫列表)，再按发行方资料补充。
 
@@ -66,4 +66,10 @@ Sites 部署使用 .openai/hosting.json 的 D1 绑定 DB，自行部署需换成
 
 `app/anime.json` 中的 `id` 从 1 连续递增。新增作品时追加编号并保持已有编号不变，别名写在同一条目的 `aliases` 中。`m` 为季度首月（1、4、7、10），剧场版和 OVA 另有 `kind` 和 `date`（YYYY-MM-DD）。封面由第三方提供。封面没有开放跨域画布读取时，将 `ticket` 设为 true，分享图会用带日期的电影票样式展示该作，片名保留在下方。
 
-OP 按钮打开 B 站外链，未核对直链的作品使用番名搜索。仓库不含视频和音频。
+### B 站歌曲链接
+
+[按季度查看视频索引和待补充曲目](./SONG-LINKS.md)。常用来源有空小白__的[一月](https://www.bilibili.com/video/BV1tmc5z6Eoq/)、[七月](https://www.bilibili.com/video/BV1PBug68EZA/)、[十月](https://www.bilibili.com/video/BV1UGxx6nENj/)合集，以及鸫咪的[四月合集](https://www.bilibili.com/video/BV1Yi95BYEmD/)和小千代字幕组的[七月](https://www.bilibili.com/video/BV1bFTB6GEjW/)与[十月合集](https://www.bilibili.com/video/BV14QJr67Exm/)。按投稿和分 P 标题、曲名、歌手、播出顺序核对。仓库不含视频和音频。
+
+在 `app/song-videos.json` 按歌曲编号记录 `bvid`、分 P 页码 `page` 和对应 `cid`，可选 `version` 标明其他版本。更新后运行 `node scripts/song-links.mjs` 生成索引，再运行 `node cn/song-check.mjs`。如果已保存 B 站公开投稿元数据为 `<BV号>.json`，可以运行 `node scripts/song-links.mjs --check --metadata=目录` 比对页码与 cid，检查合集有无调序。
+
+《FX战士久留美》同一首片尾曲的两个名称合并为 ed263。旧编号 ed264 不再用于新曲，原草稿和统计按同一首处理，同一个浏览器最多贡献一次夯。

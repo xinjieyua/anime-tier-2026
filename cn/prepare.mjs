@@ -22,7 +22,7 @@ assert.ok(!vote.includes("anime.") && vote.includes("function annualTop("));
 const page = path => read(path)
   .replace('"use client";', "")
   .replace(/from "\.\.?\/anime.json"/, 'from "../lib/anime"')
-  .replace(/from "\.\.?\/(catalog|common|SongBoard)"/g, 'from "../lib/$1"')
+  .replace(/from "\.\.?\/(catalog|common|SongBoard|VideoLink)"/g, 'from "../lib/$1"')
   .replace('from "./poster"', 'from "../lib/poster"')
   .replace('"/api/vote"', '"/func/vote"');
 for (const [name, path] of [["Index", "app/page.tsx"], ["Top20", "app/top20/page.tsx"]]) {
@@ -51,6 +51,9 @@ const songFunc = read("cn/songs.ts")
 assert.ok(songFunc.includes('function songTop(') && !songFunc.includes('songs.json'));
 put("backend/func/songs.ts", songFunc);
 put("lib/songs.ts", "export default " + JSON.stringify(songs) + ";\n");
+put("lib/song-videos.ts", "export default " + read("app/song-videos.json") + ";\n");
+put("lib/VideoLink.tsx", read("app/VideoLink.tsx").replace('"use client";', "")
+  .replace('from "./songs.json"', 'from "./songs"').replace('from "./song-videos.json"', 'from "./song-videos"'));
 put("lib/SongBoard.tsx", read("app/SongBoard.tsx").replace('"use client";', "")
   .replace('from "./anime.json"', 'from "./anime"').replace('from "./songs.json"', 'from "./songs"')
   .replace('"/api/songs"', '"/func/songs"'));

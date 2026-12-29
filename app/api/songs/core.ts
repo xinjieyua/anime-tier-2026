@@ -1,6 +1,8 @@
 import songs from "../../songs.json" with { type: "json" };
 
 const songIds = new Set(songs.map(song => song.id));
+// Keep accepting old clients' grades for the abbreviated title of ed263.
+const acceptedIds = new Set([...songIds, "ed264"]);
 type Ballot = { kind: "op" | "ed"; action: "save"; voter: string; picks: string[] };
 type Ranking = { kind: "op" | "ed"; action: "rank"; voter: string; tiers: Record<string, number> };
 type Chart = { kind: "op" | "ed"; action: "chart" };
@@ -15,11 +17,11 @@ export function validSongRequest(input: unknown): input is Ballot | Ranking | Ch
   if (action === "rank") {
     const { tiers } = input as Ranking;
     return !!tiers && typeof tiers === "object" && !Array.isArray(tiers) &&
-      Object.entries(tiers).every(([id, tier]) => id.startsWith(kind) && songIds.has(id) && Number.isInteger(tier) && tier >= 0 && tier < 5);
+      Object.entries(tiers).every(([id, tier]) => id.startsWith(kind) && acceptedIds.has(id) && Number.isInteger(tier) && tier >= 0 && tier < 5);
   }
   return action === "save" &&
     Array.isArray(picks) && picks.length <= 10 && new Set(picks).size === picks.length &&
-    picks.every(id => typeof id === "string" && id.startsWith(kind) && songIds.has(id));
+    picks.every(id => typeof id === "string" && id.startsWith(kind) && acceptedIds.has(id));
 }
 
 export async function songVoter(kind: string, voter: string) {

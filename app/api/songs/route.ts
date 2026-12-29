@@ -1,3 +1,4 @@
+import { songTotalsSQL } from "./sql";
 import { env } from "cloudflare:workers";
 import { songTop, songVoter, validSongRequest } from "./core";
 
@@ -13,8 +14,7 @@ export async function POST(req: Request) {
       "ON CONFLICT(voter) DO UPDATE SET picks=excluded.picks")
       .bind(voter, JSON.stringify(input.action === "rank" ? input.tiers : input.picks)).run();
   }
-  const rows = await db.prepare("SELECT CASE WHEN j.type = 'text' THEN j.value ELSE j.key END id, count(*) n FROM " + table +
-    " v, json_each(v.picks) j WHERE j.type = 'text' OR j.value = 0 GROUP BY 1").all<{ id: string; n: number }>();
+  const rows = await db.prepare(songTotalsSQL(table)).all<{ id: string; n: number }>();
   const counts = new Map(rows.results.map(r => [r.id, r.n]));
   return Response.json(songTop(input.kind, counts), { headers: { "Cache-Control": "private, no-store" } });
 }

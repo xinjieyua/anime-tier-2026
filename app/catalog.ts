@@ -56,3 +56,11 @@ export function findShows(
     return [{ a, format, alias }];
   });
 }
+
+export type VideoSource = { bvid: string; page: number; cid: number; version?: string };
+
+export function bilibiliUrl(source?: VideoSource) {
+  if (!source || !/^BV[a-zA-Z0-9]{10}$/.test(source.bvid) ||
+      !Number.isSafeInteger(source.page) || source.page < 1) return;
+  return "https://www.bilibili.com/video/" + source.bvid + "/?p=" + source.page;
+}

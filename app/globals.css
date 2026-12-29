@@ -1079,13 +1079,40 @@ th {
 .track .tile { width:100%; display:block; }
 .track .tile[aria-pressed=true] .cover { outline:3px solid var(--tone); }
 .track small { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; }
-.track .listen { position:absolute; top:3px; right:3px; background:#19191edf; color:white; width:31px; height:31px; border-radius:50%; }
-.track-player { position:fixed; right:12px; top:72px; width:min(340px,94vw); z-index:8; background:#24242b; color:white; padding:14px; border-radius:16px; box-shadow:0 8px 32px #0004; max-height:55dvh; overflow:auto; }
-.track-player div { display:flex; align-items:center; gap:10px; justify-content:space-between; }
-.track-player button { color:white; }
-.track-player small { display:block; margin:5px 0; color:#eee; }
-.track-player video { width:100%; max-height:27dvh; background:black; }
-.track-player label { position:relative; display:inline-flex; background:#ffde68; color:#222; border-radius:8px; padding:9px; margin:6px 0; cursor:pointer; overflow:hidden; }
-.track-player input { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer; }
-.track-player label:focus-within { outline:2px solid white; }
-.music .standings button { padding:8px; color:var(--tone); }
+.track .listen {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 32px;
+  height: 32px;
+  background: #19191edf;
+  color: white;
+  border-radius: 50%;
+}
+.track .song-version {
+  position: absolute;
+  right: 0;
+  top: 70px;
+  background: #19191edf;
+  border-radius: 5px;
+  font-size: 10px;
+  padding: 2px 4px;
+  white-space: nowrap;
+}
+.song-video.action, .song-video.chart {
+  min-height: 40px;
+  min-width: 44px;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--tone);
+  white-space: nowrap;
+  font-size: 13px;
+}
+.candidates footer button:not(.primary) { min-height: 42px; min-width: 38px; }
+.no-video { color: #686870; white-space: nowrap; }
+.song-video:focus-visible { outline: 3px solid var(--tone); outline-offset: 2px; }
+@media (max-width: 380px) {
+  .song-video.chart svg { display: none; }
+}

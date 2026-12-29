@@ -3,13 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import anime from "./anime.json";
 import { findShows, formats, indexCatalog, releaseDate, type Show } from "./catalog";
 import { Brand, browserId, Cover } from "./common";
+import { Op } from "./VideoLink";
 import { SongBallot } from "./SongBoard";
 import { makePoster } from "./poster";
 import {
   ArrowRight,
   Search,
   Check,
-  Play,
   Share2,
   ChevronRight,
   X,
@@ -22,15 +22,6 @@ import {
 const tiers = ["夯", "顶级", "人上人", "NPC", "拉"],
   months = [1, 4, 7, 10];
 const names = ["第一季度", "第二季度", "第三季度", "第四季度"];
-const ops: Record<number, string> = {
-  11: "BV1iz6oBWEGJ",
-  6: "BV1v1kNBLE96",
-  10: "BV1aJr5BcEC7",
-  12: "BV1es6ZBXEWs",
-  25: "BV16aqPBqEYq",
-  29: "BV1xqrjB4ENS",
-  21: "BV1dpvmB1EU6",
-};
 type Board = Record<number, number>;
 const voteUrl = "/api/vote";
 
@@ -46,27 +37,6 @@ const list: Show[] = anime
       (highlights.indexOf(b.id) + 1 || 999),
   );
 const catalog = indexCatalog(list);
-function Op({ a }: { a: Show }) {
-  return (
-    <a
-      className="op"
-      title={ops[a.id] ? "去 B 站看 OP" : "去 B 站搜索 OP"}
-      aria-label={a.t + " B站 OP"}
-      href={
-        ops[a.id]
-          ? "https://www.bilibili.com/video/" + ops[a.id] + "/"
-          : "https://search.bilibili.com/all?keyword=" +
-            encodeURIComponent(a.t + " OP")
-      }
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <Play size={11} fill="currentColor" />
-      OP
-    </a>
-  );
-}
-
 function PosterDialog({ selected, board, close }: {
   selected: Show[];
   board: Board;

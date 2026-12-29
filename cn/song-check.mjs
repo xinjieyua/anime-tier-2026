@@ -1,3 +1,4 @@
+import { songTotalsSQL } from "../app/api/songs/sql.ts";
 
 import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
@@ -7,7 +8,8 @@ import { main } from "./songs.ts";
 import { songTop } from "../app/api/songs/core.ts";
 import songs from "../app/songs.json" with { type: "json" };
 import shows from "../app/anime.json" with { type: "json" };
-import { songsForSelection } from "../app/catalog.ts";
+import videos from "../app/song-videos.json" with { type: "json" };
+import { bilibiliUrl, songsForSelection } from "../app/catalog.ts";
 
 const catalog = songs.map(song => ({ ...song, show: shows[song.show - 1] }));
 const selected = shows.filter(show => [11, 172].includes(show.id));
@@ -30,6 +32,27 @@ for (const s of songs) {
   assert.ok(shows[s.show - 1]?.id === s.show && s.title && s.artist);
 }
 assert.equal(new Set(songs.map(s => s.id)).size, songs.length);
+const destinations = new Set();
+const cids = new Set();
+for (const [id, video] of Object.entries(videos)) {
+  assert.ok(songs.some(song => song.id === id), "Unlisted song " + id);
+  const url = bilibiliUrl(video);
+  assert.ok(url && url === "https://www.bilibili.com/video/" + video.bvid + "/?p=" + video.page, id);
+  assert.ok(!destinations.has(url), "Repeated video " + id);
+  assert.ok(Number.isSafeInteger(video.cid) && video.cid > 0 && !cids.has(video.cid), id);
+  destinations.add(url);
+  cids.add(video.cid);
+}
+assert.equal(bilibiliUrl(), undefined);
+assert.equal(bilibiliUrl({...videos.op010, page: 0}), undefined);
+assert.equal(bilibiliUrl({...videos.op010, bvid: "https://example.org/"}), undefined);
+assert.equal(bilibiliUrl(videos.op020), "https://www.bilibili.com/video/BV1tmc5z6Eoq/?p=70");
+assert.equal(bilibiliUrl(videos.ed023), "https://www.bilibili.com/video/BV1tmc5z6Eoq/?p=69");
+assert.deepEqual(["op172","op173","op174"].map(id => videos[id].page), [11,12,13]);
+assert.deepEqual(["op260","ed300"].map(id => videos[id].page), [20,21]);
+assert.ok(songs.filter(s => s.show === 220 && s.id.startsWith("ed")).length === 1);
+assert.ok(!songs.some(s => s.id === "ed264"));
+console.log("PASS: distinct Bilibili pages, missing links, reversed OP/ED order and multi-opening seasons");
 const tables = { opvotes: [], edvotes: [] };
 const db = {
   query(table, { where, limit, offset = 0 }) {
@@ -96,14 +119,18 @@ await rank("op", { [op[0]]: 4 });
 assert.ok(!(await chart("op")).some(row => row.id === op[0]));
 await rank("op", grades);
 console.log("PASS: five tiers, only top tier counts, unlimited candidates, updates and isolation");
+for (const picks of [["ed264","ed263"], ["ed264"], {ed263: 2, ed264: 0}]) {
+  tables.edvotes.push({voter: randomUUID(), picks: JSON.stringify(picks)});
+}
+assert.deepEqual((await chart("ed"))[0], {id: "ed263", n: 3});
+assert.ok(!(await chart("ed")).some(row => row.id === "ed264"));
 const sql = new DatabaseSync(":memory:");
 sql.exec(readFileSync("drizzle/0001_song_ballots.sql","utf8"));
 for (const [table, rows] of Object.entries(tables)) {
   for (const { voter, picks } of rows) {
     sql.prepare("INSERT OR IGNORE INTO " + table + " VALUES (?,?)").run(voter, picks);
   }
-  const counts = sql.prepare("SELECT CASE WHEN j.type = 'text' THEN j.value ELSE j.key END id, count(*) n FROM " + table +
-    " v, json_each(v.picks) j WHERE j.type = 'text' OR j.value = 0 GROUP BY 1").all();
+  const counts = sql.prepare(songTotalsSQL(table)).all();
   const kind = table.slice(0,2);
   assert.deepEqual(songTop(kind, new Map(counts.map(r => [r.id,r.n]))), await chart(kind));
 }

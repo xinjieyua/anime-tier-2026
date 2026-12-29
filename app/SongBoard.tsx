@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ArrowRight, RefreshCw, Search, Share2, Trophy, X } from "lucide-react";
+import { VideoLink } from "./VideoLink";
 import { Brand, browserId, Cover, SongLinks } from "./common";
 import { songsForSelection, type Show } from "./catalog";
 import anime from "./anime.json";
@@ -80,71 +81,13 @@ function readGrades(key: string, kind: Kind, fallback: Grades) {
     const raw = JSON.parse(localStorage.getItem(key) || "null");
     if (!raw || typeof raw !== "object") return fallback;
     const data: Grades = Array.isArray(raw) ? Object.fromEntries(raw.map(id => [id, 0])) : raw;
+    // The abbreviated and full titles of FX Warrior Kurumi's ED shared a song.
+    if (Number.isInteger(data.ed264) && levels[data.ed264] && (data.ed263 == null || data.ed264 < data.ed263)) {
+      data.ed263 = data.ed264;
+    }
     return Object.fromEntries(Object.entries(data).filter(([id, value]) =>
       id.startsWith(kind) && byId.has(id) && Number.isInteger(value) && levels[value]));
   } catch { return fallback; }
-}
-
-async function mediaFile(id: string, file?: File | null): Promise<File | undefined> {
-  const db = await new Promise<IDBDatabase>((resolve, reject) => {
-    const req = indexedDB.open("fan26.media", 1);
-    req.onupgradeneeded = () => req.result.createObjectStore("songs");
-    req.onerror = () => reject(req.error);
-    req.onsuccess = () => resolve(req.result);
-  });
-  try {
-    return await new Promise((resolve, reject) => {
-      const tx = db.transaction("songs", file === undefined ? "readonly" : "readwrite");
-      const store = tx.objectStore("songs");
-      const req = file === undefined ? store.get(id) : file ? store.put(file, id) : store.delete(id);
-      tx.oncomplete = () => resolve(file === undefined ? req.result : file || undefined);
-      tx.onabort = () => reject(tx.error);
-    });
-  } finally { db.close(); }
-}
-
-function Player({ song, close }: { song: Song; close: () => void }) {
-  const [file, setFile] = useState<File>();
-  const [src, setSrc] = useState("");
-  const [error, warn] = useState("");
-  const [ready, loaded] = useState(false);
-  useEffect(() => {
-    let stopped = false;
-    mediaFile(song.id).then(value => { if (!stopped) setFile(value); })
-      .catch(() => warn("当前浏览器不能记住文件，可临时播放。"))
-      .finally(() => loaded(true));
-    return () => { stopped = true; };
-  }, [song.id]);
-  useEffect(() => {
-    if (!file) { setSrc(""); return; }
-    const url = URL.createObjectURL(file);
-    setSrc(url);
-    return () => URL.revokeObjectURL(url);
-  }, [file]);
-  function change(next: File | null) {
-    setFile(next || undefined);
-    warn("");
-    mediaFile(song.id, next).catch(() => warn(next ? "仅本次播放，浏览器未能保存文件。" : "移除失败，请重试。"));
-  }
-  return <aside className="track-player" aria-label="歌曲小窗">
-    <div><b className="cut">{song.id.slice(0,2).toUpperCase()} · {song.title}</b>
-      <button onClick={close} aria-label="关闭小窗"><X size={20}/></button></div>
-    <small>{song.artist} · {song.show.t}</small>
-    {src && file && <video key={src} controls autoPlay playsInline src={src}
-      style={{height: file.type.startsWith("audio/") ? 54 : undefined}}
-      onError={() => warn("浏览器无法播放这个文件，请更换格式。")} />}
-    {ready && <div>
-      <label>{file ? "更换文件" : "选择本机音频或视频"}
-        <input type="file" accept="audio/*,video/*" onChange={e => {
-          const next = e.target.files?.[0];
-          if (next) change(next);
-          e.target.value = "";
-        }}/>
-      </label>
-      {file && <button onClick={() => change(null)}>移除文件</button>}
-    </div>}
-    <small>{error || "文件仅保存在本机浏览器，按歌曲记忆，不上传。"}</small>
-  </aside>;
 }
 
 export function SongBallot({ kind, selected, back, busy, wait, say }: {
@@ -160,7 +103,6 @@ export function SongBallot({ kind, selected, back, busy, wait, say }: {
     return Object.fromEntries(eligible.filter(s => s.id in draft).map(s => [s.id, draft[s.id]]));
   });
   const [active, select] = useState("");
-  const [playing, play] = useState<Song>();
   const [query, search] = useState("");
   const pending = eligible.filter(s => !(s.id in board));
   const dirty = Object.keys(saved).length !== Object.keys(board).length ||
@@ -201,7 +143,7 @@ export function SongBallot({ kind, selected, back, busy, wait, say }: {
         onClick={() => select(active === song.id ? "" : song.id)}>
         <Cover a={song.show}/><small>{song.title}</small>
       </button>
-      <button className="listen" aria-label={"小窗播放 " + song.title} onClick={() => play(song)}>▶</button>
+      <VideoLink id={song.id} title={song.title} />
     </div>;
   }
   return <section className={"music candidates " + kind + "-board"}>
@@ -210,7 +152,7 @@ export function SongBallot({ kind, selected, back, busy, wait, say }: {
       <a href={"/" + kind}>看总榜 <ArrowRight size={15}/></a>
     </div>
     {eligible.length ? <>
-      <p>点歌曲再选档位，电脑可拖动。点 ▶ 用本机文件回听。</p>
+      <p>点歌曲再选档位，电脑可拖动。点 ▶ 打开 B 站对应视频。</p>
       <div className="board">
         {levels.map((name,i) => <div key={name} className="row" onDragOver={e => e.preventDefault()}
           onDrop={e => { e.preventDefault(); place(e.dataTransfer.getData("text/plain"), i); }}>
@@ -230,7 +172,7 @@ export function SongBallot({ kind, selected, back, busy, wait, say }: {
     {!!eligible.length && !!Object.keys(saved).length && <button disabled={busy} onClick={() => submit(true)}>撤回已提交的 {code} 榜</button>}
     <footer><div>{current ? <>
       <b className="cut">{current.title}<br/><small>{current.artist} · {current.show.t}</small></b>
-      <button onClick={() => play(current)}>▶ 回听</button>
+      <VideoLink id={current.id} title={current.title} mode="action" />
       <button onClick={() => place(active,-1)}>待排</button>
       <button aria-label="取消选择" onClick={() => select("")}><X/></button>
     </> : <>
@@ -241,14 +183,12 @@ export function SongBallot({ kind, selected, back, busy, wait, say }: {
     </>}</div></footer>
     {current && <div className="quick">{levels.map((name,i) =>
       <button key={name} onClick={() => place(active,i)}>{name}</button>)}</div>}
-    {playing && <Player key={playing.id} song={playing} close={() => play(undefined)}/>}
   </section>;
 }
 
 export default function SongBoard({ kind }: { kind: Kind }) {
   const code = kind.toUpperCase();
   const label = kind === "op" ? "片头曲" : "片尾曲";
-  const [playing, play] = useState<Song>();
   const [entries, setEntries] = useState<Rank[]>();
   const [message, say] = useState("");
   const [failed, fail] = useState(false);
@@ -307,7 +247,7 @@ export default function SongBoard({ kind }: { kind: Kind }) {
                 <li key={id}>
                   <span className="position">{String(i + 1).padStart(2, "0")}</span>
                   <Label song={byId.get(id)!} />
-                  <button aria-label={"小窗播放 " + byId.get(id)!.title} onClick={() => play(byId.get(id)!)}>▶</button>
+                  <VideoLink id={id} title={byId.get(id)!.title} mode="chart" />
                   <div className="votes"><strong>{n}</strong><span>夯</span></div>
                 </li>
               ))}
@@ -320,7 +260,6 @@ export default function SongBoard({ kind }: { kind: Kind }) {
         </div>
         <p className="source">曲目信息参考 <a href="https://oto-atlas.com/ja/anime/seasons/2026-winter/">オトアトラス</a>、<a href="https://anime-song-info.com/">アニしま</a> 和作品官网。OP 和 ED 分开统计，重复提交仅更新本榜。</p>
       </main>
-      {playing && <Player key={playing.id} song={playing} close={() => play(undefined)}/>}
       {message && <button className="toast" role="status" onClick={() => say("")}>{message}</button>}
     </>
   );
